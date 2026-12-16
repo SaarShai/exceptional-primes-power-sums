@@ -1,0 +1,20 @@
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python caches
+__pycache__/
+*.pyc
+
+# macOS metadata
+.DS_Store
+._*
+
+# Local rebuilds
+build/

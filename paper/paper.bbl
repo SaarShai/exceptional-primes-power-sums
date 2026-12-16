@@ -1,0 +1,100 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Bockle2014}
+Gebhard B{\"o}ckle, \emph{Cohomological theory of crystals over function fields
+  and applications}, Arithmetic Geometry over Global Function Fields, Advanced
+  Courses in Mathematics --- CRM Barcelona, Birkh{\"a}user/Springer Basel,
+  2014, pp.~1--118.
+
+\bibitem{BockleThakur2017}
+Gebhard B{\"o}ckle and Dinesh~S. Thakur, \emph{Leading coefficient of the
+  {G}oss {Z}eta value and $p$-ranks of {J}acobians of {C}arlitz cyclotomic
+  covers}, Journal de Th{\'e}orie des Nombres de Bordeaux \textbf{29} (2017),
+  no.~3, 963--995.
+
+\bibitem{Cheng2025}
+Kaimin Cheng, \emph{Counting irreducible polynomials with restricted
+  coefficients}, Finite Fields and Their Applications \textbf{108} (2025),
+  102691.
+
+\bibitem{Elkin2011}
+Arsen Elkin, \emph{The rank of the {C}artier operator on cyclic covers of the
+  projective line}, Journal of Algebra \textbf{327} (2011), no.~1, 1--12.
+
+\bibitem{Gorodetsky2020}
+Ofir Gorodetsky, \emph{Mean values of arithmetic functions in short intervals
+  and in arithmetic progressions in the large-degree limit}, Mathematika
+  \textbf{66} (2020), no.~2, 373--394.
+
+\bibitem{Ha2016}
+Junsoo Ha, \emph{Irreducible polynomials with several prescribed coefficients},
+  Finite Fields and Their Applications \textbf{40} (2016), 10--25.
+
+\bibitem{Hayes1965}
+David~R. Hayes, \emph{The distribution of irreducibles in $\mathrm{GF}[q,x]$},
+  Transactions of the American Mathematical Society \textbf{117} (1965),
+  101--127.
+
+\bibitem{LeeLee2020}
+Jungyun Lee and Yoonjin Lee, \emph{Infinite families of irregular primes in
+  cyclotomic function fields}, Journal of Number Theory \textbf{207} (2020),
+  1--21.
+
+\bibitem{LidlNiederreiter1997}
+Rudolf Lidl and Harald Niederreiter, \emph{Finite fields}, second ed.,
+  Encyclopedia of Mathematics and its Applications, vol.~20, Cambridge
+  University Press, Cambridge, 1997.
+
+\bibitem{Pollack2013}
+Paul Pollack, \emph{Irreducible polynomials with several prescribed
+  coefficients}, Finite Fields and Their Applications \textbf{22} (2013),
+  70--78.
+
+\bibitem{Porritt2019}
+Sam Porritt, \emph{Irreducible polynomials over a finite field with restricted
+  coefficients}, Canadian Mathematical Bulletin \textbf{62} (2019), no.~2,
+  429--439.
+
+\bibitem{Rhin1972}
+Georges Rhin, \emph{R{\'e}partition modulo $1$ dans un corps de s{\'e}ries
+  formelles sur un corps fini}, Dissertationes Mathematicae \textbf{95} (1972).
+
+\bibitem{Sheats1998}
+Jeffrey~T. Sheats, \emph{The {R}iemann hypothesis for the {G}oss zeta function
+  for $\mathbb{F}_q[t]$}, Journal of Number Theory \textbf{71} (1998), no.~1,
+  121--157.
+
+\bibitem{Shiomi2013}
+Daisuke Shiomi, \emph{Ordinary cyclotomic function fields}, Journal of Number
+  Theory \textbf{133} (2013), no.~2, 523--533.
+
+\bibitem{ThakurUpdates}
+Dinesh~S. Thakur, \emph{Updates and corrections to papers in the publication
+  list},
+  \url{https://www.sas.rochester.edu/mth/sites/dinesh-thakur/updates.pdf},
+  Untitled online file, ``always under construction''; PDF dated 5 September
+  2026; accessed 15 December 2026.
+
+\bibitem{Thakur2013}
+\bysame, \emph{Valuations of $v$-adic power sums and zero distribution for
+  {G}oss' $v$-adic zeta for $\mathbb{F}_q[t]$}, Journal of Integer Sequences
+  \textbf{16} (2013), no.~2, Article 13.2.13, 1--18.
+
+\bibitem{Warning1935}
+Ewald Warning, \emph{Bemerkung zur vorstehenden {A}rbeit von {H}errn
+  {C}hevalley}, Abhandlungen aus dem Mathematischen Seminar der Universit{\"a}t
+  Hamburg \textbf{11} (1935), 76--83.
+
+\bibitem{Yui1978}
+Noriko Yui, \emph{On the {J}acobian varieties of hyperelliptic curves over
+  fields of characteristic $p>2$}, Journal of Algebra \textbf{52} (1978),
+  no.~2, 378--410.
+
+\end{thebibliography}

@@ -1,0 +1,904 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fqm}{\mathbb{F}_{q^m}}
+\newcommand{\Fbar}{\overline{\mathbb{F}}}
+\newcommand{\A}{\mathbb{F}_q[t]}
+\newcommand{\Sbar}{\overline{S}}
+\newcommand{\Rbar}{\overline{R}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Vand}{\operatorname{Vand}}
+
+\title[Exceptional primes for leading power sums over $\mathbb{F}_q{[t]}$]{Exceptional primes and factorizations of leading power sums over $\mathbb{F}_q[t]$}
+
+\author{Saar Shai}
+\date{December 15, 2026}
+
+\subjclass[2020]{11T06, 11M38, 11R58}
+\keywords{Goss zeta function, power sums over finite fields, exceptional primes, prescribed coefficients, Hayes characters}
+
+\begin{document}
+
+\begin{abstract}
+We resolve several hypotheses of B\"ockle and Thakur concerning the prime factorizations of leading power sums $\Sbar(k)$ over $\Fq[t]$. First, we prove Hypothesis~6.3 for every prime power $q>2$ and every integer $m\ge q$: the leading power sum for $k_m = 1+q+\cdots+q^{m-1}$ is divisible by an exceptional prime of degree $m$, and we prove the bracket factorization conjectured for $q=3$ and extend it to all odd primes $q$. Second, we establish a sharp simultaneous strengthening: for every $q>2$ and $m\ge q$, a single prime of degree $m$ divides $\Sbar(k_I)$ for every subset $I\subseteq\{0,\dots,m-1\}$ obtained by deleting at most $\lfloor m/q\rfloor-1$ digits, whereas one fixed deletion of $\lfloor m/q\rfloor$ digits defeats every prime of degree $m$. Third, we settle the ternary case ($q=3$) of Hypothesis~6.1(1) in a quantitative form, proving that for every exceptional ternary exponent with end digits $1$ and top digit position $N$, the simple prime factors of $\Sbar(k)$ of degree greater than $N$ have total degree exceeding $3^N/4$. Fourth, for optimum exponents we prove the converse half of an exact base-$q$ digit criterion for $\Sbar(k)/R(k)$ to be constant, prove Hypothesis~6.1(3) and a strengthened bracket-ratio version of Hypothesis~6.1(0), establish, over prime fields, a local folding rule for valuations at every prime, and construct explicit counterexamples to Hypotheses~6.1(2), 6.1(4), and the final clause of Hypothesis~6.4 as printed, together with a corrected Hypothesis~6.1(4) and a replacement for Hypothesis~6.1(2). We also prove the total-count clause of Hypothesis~6.4, comparing bracket divisors from the largest index downwards; its support clause remains open. Hypothesis~6.1(1) for primes $q>3$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $q=p^e$ be a power of a prime $p$. For integers $d\ge 0$ and $k>0$, the power sum
+\[
+  S_d(-k) = \sum_{\substack{a\in \Fq[t]\text{ monic}\\\deg a = d}} a^k \in \Fq[t]
+\]
+appears as the coefficient of $X^d$ in the Goss zeta polynomial $\zeta(-k,X) = \sum_{d\ge 0} S_d(-k)X^d \in \Fq[t][X]$. Writing $k = \sum_{i\ge 0} c_i q^i$ with $0\le c_i < q$, let $\ell(k)=\sum_i c_i$ be the base-$q$ digit sum and set
+\[
+  L(k) = \min_{0\le j < e} \left\lfloor \frac{\ell(p^j k)}{q-1} \right\rfloor.
+\]
+Following B\"ockle and Thakur \cite[Definition~2.1]{BockleThakur2017}, we call $k$ \emph{optimum} if $\lfloor \ell(k)/(q-1)\rfloor = L(k)$; every $k>0$ is optimum when $q$ is prime. By the Carlitz--Sheats degree theorem \cite{Sheats1998} (see \cite[(2.1)]{BockleThakur2017}), $\deg_X\zeta(-k,X)=L(k)$ for every $k>0$, so $\Sbar(k):=S_{L(k)}(-k)\ne0$. For optimum $k$ this is $S_d(-k)$ with $d=\lfloor \ell(k)/(q-1)\rfloor$.
+
+For $n\ge1$ set $[n] = t^{q^n}-t$, which is the product of all monic irreducible polynomials in $\Fq[t]$ of degree dividing $n$, and define the \emph{regular factor}
+\[
+  R(k) = \prod_{0\le i < j} \bigl(t^{q^j}-t^{q^i}\bigr)^{\max(0,\, c_i+c_j-(q-1))}.
+\]
+By \cite[Theorem~4.6]{BockleThakur2017}, $R(k)$ divides $\Sbar(k)$ for every optimum $k$. For $q$ prime, $k$ is called \emph{regular} if $I(k) := \Sbar(k)/R(k)$ is a non-zero constant, and \emph{irregular} otherwise. For $q=p^e$, \cite[Remark~4.9(b)]{BockleThakur2017} defines $\Rbar(k)$ as follows. Let $p\nmid k$, and consider those $0\le j<e$ with $p^jk$ optimum. In each such $R(p^jk)$, replace every prime multiplicity $v$ by $\lceil v/p^j\rceil$. Then $\Rbar(k)$ is the least common multiple of the resulting polynomials, and $\Rbar(pk)=\Rbar(k)^p$. Then $\Rbar(k)\mid\Sbar(k)$ for all $k$, $R(k)\mid\Rbar(k)$ for optimum $k$, and $\Rbar(k)=R(k)$ for prime $q$. (For the middle relation write $k=p^{he+j}k_0$ with $p\nmid k_0$ and $0\le j<e$. Then $p^jk_0$ is optimum because $k$ is, $R(k)=R(p^jk_0)^{q^h}$, and $\Rbar(k)=\Rbar(k_0)^{p^{he+j}}$ is divisible by $R(p^jk_0)^{q^h}$ since $p^j\lceil x/p^j\rceil\ge x$.) For non-prime $q$, \cite[Definition~5.1]{BockleThakur2017} defines regularity by $\Sbar(k)/\Rbar(k)$; Theorem~\ref{thm:digits} and Hypothesis~6.1(4) concern $\Sbar(k)/R(k)$. Optimality is needed here: for $q=4$, $R(42)\ne1$ while $\Sbar(42)=1$ \cite[Example~4.7]{BockleThakur2017}. A monic prime $\wp\in \Fq[t]$ is \emph{exceptional for $k$} if $k < q^{\deg\wp}-1$ and $\wp\mid \Sbar(k)$; the exponent $k$ is \emph{exceptional} if some prime is exceptional for $k$ \cite[Definition~5.1]{BockleThakur2017}. We call a prime \emph{exceptional} without qualification if it is exceptional for some positive exponent, which may depend on the prime. Let $J_\wp$ be the Jacobian of the $\wp$-th Carlitz cyclotomic extension of $\Fq(t)$, and index its Dieudonn\'e components $T_p(J_\wp)_k$ as in \cite[Lemma~3.2(2)]{BockleThakur2017}. For prime $q$ and $0<k<q^{\deg\wp}-1$, exceptionality of $\wp$ for $k$ then detects a drop in the slope-zero multiplicity of $T_p(J_\wp)_k$ below $L(k)-\mathbf{1}_{(q-1)\mid k}$ \cite[\S3]{BockleThakur2017}. This refines Shiomi's criterion for the ordinariness of $J_\wp$ \cite[Theorem~1.1]{Shiomi2013}; see \cite[Corollary~3.5]{BockleThakur2017}. (For bounds on the $p$-rank of the divisor class group of Carlitz cyclotomic function fields, and infinite families of irregular primes, see \cite{LeeLee2020}.)
+
+In \cite[\S6]{BockleThakur2017}, B\"ockle and Thakur formulated a collection of hypotheses governing exceptional primes and factorizations of $\Sbar(k)$ for $q>2$:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Hypothesis~6.1} (parts (0)--(3) for $q$ prime):
+  \begin{enumerate}[label=(\arabic*),start=0]
+    \item If $\Sbar(k)$ is a constant times a product of brackets $[n]$, then $k$ is regular (the converse holds by definition).
+    \item If $k$ is irregular, $q\nmid k$, and both the lowest and highest base-$q$ digits of $k$ differ from $q-1$, then $k$ is exceptional.
+    \item For irregular $k$, $I(k)$ is a non-trivial (``maximal bracket part'') product of brackets $[n]$ with $q^n-1\le k$ times a non-trivial product of primes exceptional for some $k'$, such that for each degree $d$ occurring in the second product, not all primes of degree $d$ occur; under the assumptions of (1), at least one factor of the second product is exceptional for $k$ itself.
+    \item $k$ is irregular if its base-$q$ digits contain a sub-multiset of non-zero digits with sum at least $q$ in which every pair sums to less than $q$.
+    \item For $q=4$ and optimum $k$, $R(k)$ is a proper divisor of $\Sbar(k)$ if and only if the base-$4$ digits of $k$ contain the sub-multiset $[1,1,2]$ or $[1,1,1,1]$.
+  \end{enumerate}
+  \item \textbf{Hypothesis~6.3:} For every prime power $q>2$ and $m\ge q$, setting $k_m = (q^m-1)/(q-1) = 1+q+\cdots+q^{m-1}$, the polynomial $\Sbar(k_m)$ is divisible by an exceptional prime of degree $m$. Moreover, for $q=3$ and $m>2$,
+  \[
+    \Sbar(k_m) = (-1)^{L(k_m)} Q \prod_{1\le i < m/2} [i]^{(3^{m-2i}-1)/2},
+  \]
+  where $Q$ is a product of monic exceptional primes, at least one of degree $m$.
+  \item \textbf{Hypothesis~6.4} ($q=3$, $k=\sum_{i=0}^d 3^{k_i}$ with $0\le k_0<\dots<k_d$, $d\ge 2$): Letting $I_b(k) = \prod_{i\ge 1} [i]^{n_i}$ be the lexicographically largest bracket divisor of $I(k)$ (exponent vectors compared from the largest index downwards, extending the order of \cite[p.~991]{BockleThakur2017}; see Remark~\ref{rem:h64-order}), one has $n_i=0$ for $i>k_d/2$, $\sum n_i = \sum_{r=1}^{\lfloor d/2\rfloor}\sum_{i=0}^{d-2r} 3^{k_i}$, and $[n]\mid I_b(k)$ if and only if $n\mid \gcd(k_b-k_a, k_c-k_b)$ for some $0\le a<b<c\le d$.
+\end{itemize}
+
+In Hypothesis~6.1(2) our counterexamples exclude even a factorization in which the exponent witnessing exceptionality may vary with the prime. In Hypothesis~6.4 we read $[n]\mid I_b(k)$ as divisibility in $\mathbb F_3[t]$. A factor $[i]$ with $n\mid i$ suffices for this divisibility even when $n_n=0$. The published parenthetical specifies only the largest index and its exponent. Our count uses the full descending comparison. The disproof of the last clause works for every way of breaking ties in those first two comparisons.
+
+\subsection{Main results}
+
+Our results organize around two complementary views of $\Sbar(k)$: a \emph{multivariate truncation} view before specializing $X_i = t^{q^i}$, and a \emph{Frobenius-matrix evaluation} view at roots of a prime $P$.
+
+We first state the results obtained from the Frobenius-matrix view.
+
+\begin{theorem}[Solution of Hypothesis~6.3]\label{thm:h63}
+Let $q>2$ be a prime power and $m\ge q$. Put $k_m = 1+q+\cdots+q^{m-1}$.
+\begin{enumerate}[label=(\alph*)]
+  \item There exists a monic irreducible polynomial $P\in \Fq[t]$ of degree $m$ dividing $\Sbar(k_m)$; every such $P$ is exceptional for $k_m$.
+  \item If $q=p$ is an odd prime, then
+  \[
+    \Sbar(k_m) = (-1)^{\lfloor m/(p-1)\rfloor} Q \prod_{\substack{i\ge 1\\(p-1)i < m}} [i]^{(p^{m-(p-1)i}-1)/(p-1)},
+  \]
+  where $Q\in \Fp[t]$ is monic, every prime factor $P$ of $Q$ is exceptional for the explicit exponent $\kappa_s(k_m) < p^s-1$ of Theorem~\ref{thm:folding} with $s=\deg P$ (the folded exponent of $k_m$), and at least one prime factor of $Q$ has degree $m$.
+\end{enumerate}
+\end{theorem}
+
+For non-prime $q$, the displayed bracket product (with $p$ replaced by $q$) still divides $\Sbar(k_m)$, but prime factors of the quotient $Q$ need not be exceptional; both statements are proved in Remark~\ref{rem:nonprime-h63}.
+
+For $q>2$ and an integer $0\le r<m$, say that a monic irreducible polynomial $P\in \Fq[t]$ of degree $m$ is \emph{$r$-resilient} if $P$ divides $\Sbar(k_I)$ for every subset $I\subseteq\{0,\dots,m-1\}$ of size $|I|\ge m-r$, where $k_I = \sum_{i\in I} q^i$. Since $k_I \le k_m < q^m-1$, such a prime $P$ is simultaneously exceptional for all $\sum_{j=0}^r \binom{m}{j}$ exponents $k_I$.
+
+\begin{theorem}[Sharp simultaneous deletion theorem]\label{thm:deletion}
+Let $q>2$ be a prime power, $m\ge q$, and $b = \lfloor m/q\rfloor$.
+\begin{enumerate}[label=(\alph*)]
+  \item There exists a monic irreducible polynomial $P\in \Fq[t]$ of degree $m$ that is $(b-1)$-resilient: $P$ divides $\Sbar(k_I)$ for every $I\subseteq\{0,\dots,m-1\}$ with $|I|\ge m-b+1$.
+  \item For the fixed subset $I_0 = \{0,1,\dots,m-b-1\}$ of size $m-b$, no irreducible polynomial of degree $m$ divides $\Sbar(k_{I_0})$.
+\end{enumerate}
+Thus the maximum resilience of a degree-$m$ prime is exactly $\lfloor m/q\rfloor-1$.
+\end{theorem}
+
+For $q\le m<2q$ the existence assertion covers only the undeleted word; from $m=2q$ on, one prime must serve several exponents. For comparison, \cite[Theorem~5.4]{BockleThakur2017} gives exceptional primes of degree $qu$ for $\sum_{j=0}^{q-1}q^{ju}$. At $u=1$ this is $k_q$, so the case $m=q$ of Theorems~\ref{thm:h63}(a) and~\ref{thm:deletion}(a) is due to B\"ockle and Thakur.
+
+At fixed $q$ the number of exponents $k_I$ in Theorem~\ref{thm:deletion}(a) grows exponentially in $m$. Cyclic shifts of digits \cite[Proposition~5.6]{BockleThakur2017} only group them into orbits of size at most $em$, where $q=p^e$, and preserve the base-$p$ digit sum. For prime $q=p$, let $\wp$ be a $(b-1)$-resilient prime of degree $m$. The Jacobian of the $\wp$-th Carlitz cyclotomic cover then has $p$-rank deficiency at least $\sum_{j=0}^{b-1}2^j\binom{m}{j}$ (Corollary~\ref{cor:nonordinary}(d) and Remark~\ref{rem:more-indices}). The genus of this cover is less than $\frac{m-1}{2}p^m$. Exponential growth alone is not new: in degrees $m=pu$, \cite[Theorem~5.4]{BockleThakur2017} and Proposition~\ref{prop:full-digit} already give a $p$-rank deficiency of at least $2^{m-p}$. Divisibility for the full word does not give divisibility after one deletion: for $q=3$ the irreducible $P=t^6+t^3+t^2+1$ divides $\Sbar(364)=S_3(-364)$, while $S_2(-121)\equiv2\pmod P$.
+
+Theorem~\ref{thm:deletion}(a) implies Theorem~\ref{thm:h63}(a) as the case of zero deletions. We still give a short direct proof of Theorem~\ref{thm:h63}(a), in three ranges. When $q\le m<2(q-1)$, Warning's second theorem gives a zero entry in a one-by-one matrix. When $m\ge2(q-1)$ and $q\ge4$, or $q=3$ and $m\ge14$, a multiplicative coset congruence gives a column dependence of $H_D(P)$. This step uses only Hayes characters with $M=1$ and no witnesses. Table~\ref{tab:11-witnesses} covers $q=3$ and $3\le m\le13$ with $11$ small witnesses, overlapping the first range at $m=3$. The full proof of Theorem~\ref{thm:deletion}(a) uses a grouped Hayes-character estimate for primes with prescribed zero coefficients in an arithmetic progression. It requires $46$ finite witnesses across $q\in\{3,4,5\}$.
+
+Next, we settle Hypothesis~6.1(1) completely for $q=3$ with an explicit quantitative lower bound. For $q=3$, \cite[Remark~6.2(b)]{BockleThakur2017} already states the equivalence in Theorem~\ref{thm:ternary}(a), in the discussion of Hypothesis~6.1(1). There, Corollary~5.11 characterizes irregularity by at least three digits $1$, and Proposition~5.5(1) shows that exceptional exponents are irregular. Together they prove that an exceptional $k$ has at least three digits $1$. The converse is Hypothesis~6.1(1) at $q=3$, and we prove it by counting simple prime factors.
+
+\begin{theorem}[Ternary Hypothesis~6.1(1) with quantitative count]\label{thm:ternary}
+Let $q=3$, and let $k>0$ satisfy $3\nmid k$ with both its lowest and highest base-$3$ digits different from $2$ (hence both equal to $1$). Let $N\ge 0$ be the position of the highest digit. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $k$ is exceptional if and only if the base-$3$ expansion of $k$ contains at least three digits $1$.
+  \item Whenever $k$ has at least three digits $1$, the monic simple prime factors of $\Sbar(k)$ of degree strictly greater than $N$ have total degree strictly greater than $3^N/4$.
+\end{enumerate}
+\end{theorem}
+
+The remaining theorems establish the exact structure of regularity, local valuations, and bracket factorizations via the multivariate truncation method.
+
+\begin{theorem}[Digit criterion, Hypothesis~6.1(3), and corrected Hypothesis~6.1(4)]\label{thm:digits}
+Let $q$ be any prime power, $D=q-1$, and let $k>0$ be optimum. Let $A$ be the sum of the base-$q$ digits $c_i$ of $k$ satisfying $0<c_i<D$, and let $B = \sum_{0<c_i<D} (D-c_i)$ be the sum of their complements. Then $R(k)$ divides $\Sbar(k)$, and
+\[
+  \frac{\Sbar(k)}{R(k)} \in \Fq^\times \iff \min(A,B) \le D.
+\]
+Consequently:
+\begin{enumerate}[label=(\alph*)]
+  \item Hypothesis~6.1(3) holds for every prime $q$.
+  \item For $q=4$ and optimum $k$ with $a$ digits equal to $1$ and $b$ digits equal to $2$, $R(k)$ is a proper divisor of $\Sbar(k)$ if and only if $a+2b\ge 4$ and $2a+b\ge 4$, i.e.\ the base-$4$ digits contain at least one of the multisets $[1,1,1,1]$, $[1,1,2]$, or $[1,2,2]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Local folding rule and a replacement for Hypothesis~6.1(2)]\label{thm:folding}
+Let $q=p$ be prime, $k>0$, $D=p-1$, and $I(k) = \Sbar(k)/R(k)$. For $x\in\mathbb{Z}_{\ge 0}$, define $\gamma(x) = \sum_{0\le a<x} \lfloor a/D\rfloor$. For any monic irreducible $P\in \Fp[t]$ of degree $s\ge 1$, set $b_i = \sum_{j>i,\, j\equiv i\pmod s} c_j$ and
+\[
+  \beta_s(k) = \sum_{i\ge 0} p^i \left(\gamma(b_i+c_i)-\gamma(b_i) - \sum_{\substack{j>i\\j\equiv i\pmod s}} \max(0,\, c_i+c_j-D)\right).
+\]
+Let $\kappa_s(k)$ be the integer $0\le \kappa_s(k) < p^s-1$ whose $r$-th base-$p$ digit ($0\le r < s$) is the least non-negative residue of $\sum_{i\equiv r\pmod s} c_i$ modulo $D$, with the conventions $L(0)=0$ and $\Sbar(0)=1$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $v_P(I(k)) \ge \beta_s(k)\ge 0$, with strict inequality $v_P(I(k)) > \beta_s(k)$ if and only if $P$ divides $\Sbar(\kappa_s(k))$.
+  \item Letting $E_s$ be the product of all monic primes of degree $s$ and $m_s = \min_{\deg P = s} v_P(I(k))$, write $I(k) = \bigl(\prod_{s\ge 1} E_s^{m_s}\bigr) U$. Then $\prod_{s\ge 1} E_s^{m_s}$ is a ratio of integer powers of brackets $[n]$, every prime factor $P$ of $U$ is exceptional for $\kappa_{\deg P}(k)$, and no degree class is complete in $U$.
+\end{enumerate}
+\end{theorem}
+
+Part~(b) allows negative bracket powers and gives an explicit exponent $\kappa_{\deg P}(k)$ for each remaining prime. The exponent is common to all remaining primes of a given degree. Part~(b) makes no assertion about the index bound $q^n-1\le k$, or about primes exceptional for $k$ itself under the conditions of Hypothesis~6.1(1).
+
+\begin{theorem}[Bracket-ratio theorem; strengthened Hypothesis~6.1(0)]\label{thm:ratios}
+Let $q=p$ be prime and $k>0$. If $\Sbar(k)$ is a non-zero constant times a product of integer powers of brackets $[n]$ (negative powers allowed), then $k$ is regular. Equivalently, if $k$ is irregular, then there exist two monic primes of the same degree whose valuations in $\Sbar(k)$ differ.
+\end{theorem}
+
+\begin{corollary}[Both factors in Theorem~\ref{thm:folding}(b)]\label{cor:both-factors}
+Let $q=p$ be prime, $D=p-1$ and $k>0$, and put $\Delta(k)=\gamma(\ell(k))-\sum_{i<j}\max(0,c_i+c_j-D)$. Then $v_P(I(k))=\beta_1(k)$ for every monic linear prime $P$, so $m_1=\beta_1(k)$. If $k$ is irregular, then $m_1=\beta_1(k)\ge\Delta(k)\ge1$, so $[1]=E_1$ divides $\prod_sE_s^{m_s}$; moreover $U$ is non-constant. Thus for irregular $k$ both factors in Theorem~\ref{thm:folding}(b) are non-constant.
+\end{corollary}
+This corollary is proved in Section~\ref{sec:both-factors-proof}.
+
+Finally, we refute the printed statements of Hypotheses~6.1(4), 6.1(2), and the last clause of Hypothesis~6.4.
+
+\begin{proposition}[Counterexamples]\label{prop:counterexamples}
+The following printed hypotheses of \cite[\S6]{BockleThakur2017} fail:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Hypothesis~6.1(4):} At $q=4$ and $k=41 = 1 + 2\cdot 4 + 2\cdot 4^2$, $k$ is odd and optimum with $\Sbar(41) = t^{32}+t^8 = (t^{16}+t^4)^2 = R(41)^2$ and $\Rbar(41)=R(41)$, yet its base-$4$ digits contain neither $[1,1,2]$ nor $[1,1,1,1]$.
+  \item \emph{Hypothesis~6.1(2) (missing-prime clause):} At $q=3$, $k = 1+3^3+3^5+3^{15}$, and for every odd prime $q\ge 5$, every $3\le j\le q-1$, and any distinct primes $h_1,\dots,h_j$, the exponent $k = (q+1-j) + \sum_{i=1}^j q^{M/h_i}$ ($M=\prod h_i$) satisfies the property that for \emph{every} bracket product $B=\prod [n]^{e_n}$ dividing $I(k)$, with $e_n\in\mathbb Z_{\ge0}$ of finite support, the quotient $I(k)/B$ is divisible by all monic primes of at least one degree (and at least $j-2$ degrees for $q\ge 5$).
+  \item \emph{Hypothesis~6.4 (last clause):} At $q=3$ and $k = 1+3^3+3^8+3^{18}$, the lexicographically largest bracket divisor of $I(k)$ is $I_b(k) = [5]^{27}[3]$, so $[2]\nmid I_b(k)$ even though $0\equiv 8\equiv 18\pmod 2$. Here exponent vectors are compared from the largest index downwards; see Certificate~C3 and Remark~\ref{rem:h64-order} for other comparisons and ties.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Prior work, external inputs, and scope}
+
+We distinguish carefully between prior work and our contributions:
+\begin{itemize}[leftmargin=2em]
+  \item The monomial expansion of $S_d(-k)$ is due to Thakur \cite[Theorem~12]{Thakur2013} (recalled in \cite[Theorem~4.2]{BockleThakur2017}). Divisibility $R(k)\mid \Sbar(k)$ and the characterization of regularity for $q=3$ are due to B\"ockle and Thakur \cite[Theorem~4.6, Corollary~5.11]{BockleThakur2017}. Pair divisibility for the multivariate polynomial before specialization is already in \cite[pp.~975--976 and Remark~4.9(a)]{BockleThakur2017}; Lemma~\ref{lem:multivar}(b) gives a short proof by truncation. Removal of a digit $q-1$ is treated in \cite[Theorem~5.9, Corollary~5.10]{BockleThakur2017}; Proposition~\ref{prop:full-digit} records the identity in normalized form. For optimum $k$, the sufficient condition $B\le q-1$ in Theorem~\ref{thm:digits} is due to B\"ockle and Thakur \cite[Corollary~4.10(2)]{BockleThakur2017}. Write $f$ and $n$ for the number of digits equal to $q-1$ and the number of interior digits. Then $\ell(k)=(q-1)(f+n)-B$, so $L(k)=f+n-\lceil B/(q-1)\rceil$. Hence $B\le q-1$ holds exactly when $\#\{i:c_i\ne0\}\le L(k)+1$, which is the hypothesis of that corollary; the corollary also gives $\Rbar(k)=R(k)$. The other sufficient condition $A\le q-1$ is not stated in \cite{BockleThakur2017}, but it follows quickly from results there. It uses the full-digit identity of \cite[Theorem~5.9]{BockleThakur2017}, in the form of Proposition~\ref{prop:full-digit}. For an optimum word, removing each full digit preserves optimality and changes $\Sbar(k)/R(k)$ only by a sign. The remaining word has digit sum $A\le q-1$. So its regular factor is $1$, and its power sum is $1$ (if $A<q-1$) or $-1$ (if $A=q-1$) by \cite[Theorem~4.2]{BockleThakur2017}. If all non-zero digits equal $q-1$, use \cite[Corollary~4.4]{BockleThakur2017} directly. Thus both sufficient conditions in Theorem~\ref{thm:digits} come from \cite{BockleThakur2017}. Our contribution is the converse: if $A>q-1$ and $B>q-1$, then $\Sbar(k)/R(k)$ is non-constant, for every prime power $q$ and every optimum $k$. For prime $q$, the special case in which every pair of non-zero digits sums to at most $q-1$ is \cite[Proposition~5.5(5)]{BockleThakur2017}. For $q=3$ the whole criterion is \cite[Corollary~5.11]{BockleThakur2017}.
+  \item Ha \cite[Theorem~1.3]{Ha2016} proves that a monic irreducible polynomial of degree $m$ over $\Fq$ exists with $r$ arbitrarily prescribed coefficients, except when the constant term is prescribed to be $0$. This holds in three ranges: $q\ge16$, $m\ge8$ and $r\le m/4-\log_qm-1$; $q\ge5$, $m\ge97$ and $r\le m/5$; and $m\ge52$ with $r\le m/10$ for any $q$. For the earlier prescribed-coefficient theorem see Pollack \cite{Pollack2013}; see also Porritt \cite{Porritt2019} and Cheng \cite{Cheng2025} for counts of irreducibles whose coefficients lie in restricted sets. In Proposition~\ref{prop:zero-primes} the prescribed positions $qj-i$ lie strictly between $0$ and $m$, so the constant-term exception never applies. With $r=\lfloor(m+1)/q\rfloor$, our Evaluation Lemma (Lemma~\ref{lem:eval}) and Rank Criterion (Lemma~\ref{lem:rank}), Ha's theorem already gives the existence step of Proposition~\ref{prop:zero-primes} in these cases: $q\ge16$ and all $m\ge q$; $q\in\{7,8,9\}$ with $m\ge97$; $q\in\{11,13\}$ with $m\ge52$; and $q=5$ with $m\ge97$ and $m\not\equiv-1\pmod5$ (also $q=9$ at $m\in\{52,60,61,70\}$). It does not cover $q=3$ or $q=4$ for any $m$, the class $m\equiv-1\pmod5$ at $q=5$, or the smaller degrees $m<97$ ($m<52$ for $q=11,13$) when $5\le q\le13$, apart from the four degrees listed for $q=9$. For the first range, $(m+1)/16+\log_{16}m+1\le m/4$ for $m\ge16$, by checking $m=16$ and differentiating. For the others compare $5r$ and $10r$ with $m$. The upper bound on resilience is independent of the existence theorem. In our proof the prescribed positions form a progression of step $q$, so the phases involve $\beta^q$; after rational approximation they are invariant under a subgroup of order $\varphi(g)$, which cancels $\varphi(g)$ in the Cauchy--Schwarz step. Our grouped Hayes-character proof of Proposition~\ref{prop:zero-primes} handles all $q>2$ and $m\ge q$ uniformly, and our direct coset proof of Theorem~\ref{thm:h63}(a) overcomes the square-root barrier at $q=3$ directly.
+  \item Theorems~\ref{thm:ternary}, \ref{thm:digits}, \ref{thm:folding}, \ref{thm:ratios}, Corollaries~\ref{cor:both-factors} and~\ref{cor:h64}, and Proposition~\ref{prop:counterexamples} are elementary and, for prime $q$, self-contained from the definition of $S_d(-k)$ (for the non-vanishing of $\Sbar(k)$ see Remark~\ref{rem:nonvanishing}). For non-prime $q$, Theorem~\ref{thm:digits} uses the non-vanishing of $\Sbar(k)$ for optimum $k$ \cite{Sheats1998}, and Proposition~\ref{prop:counterexamples}(a) uses the definition of $\Rbar(k)$ from \cite[Remark~4.9(b)]{BockleThakur2017}.
+  \item Theorems~\ref{thm:h63} and \ref{thm:deletion} rely on two main published inputs. The first is B\"ockle's determinant formula $\zeta(-k,X)=\det(1-XM_k)$ for every prime power $q$ \cite{Bockle2014} (see \S\S8--9, as cited in \cite[p.~971]{BockleThakur2017}). The second is the Riemann hypothesis for $L$-functions of Hayes characters \cite{Hayes1965,Rhin1972}, used through the bound for primitive characters (see \cite[\S3]{Gorodetsky2020}). These proofs also use finite verified lists of explicit irreducible polynomials: $11$ for Theorem~\ref{thm:h63}(a) and $46$ for Theorem~\ref{thm:deletion}(a). The direct proof of Theorem~\ref{thm:h63}(a) also uses Warning's second theorem \cite{Warning1935} when $q\le m<2(q-1)$. The obstruction in Theorem~\ref{thm:deletion}(b) uses only the matrix criterion and linear algebra. The factorization in Theorem~\ref{thm:h63}(b) uses the folding rule, with part~(a) supplying a prime of degree $m$.
+  \item Corollary~\ref{cor:nonordinary}(a),(b) and the assertion on index pairs in~(d) use the description of Dieudonn\'e components in \cite[\S3]{BockleThakur2017} (Proposition~3.1, Lemma~3.2 and Proposition~3.4 there). That description rests on B\"ockle's crystal theory. The numerical bound in~(d) needs only Theorem~\ref{thm:deletion}(a), the degrees in \cite[Lemma~3.2(1)]{BockleThakur2017}, and two facts recalled in \cite[p.~968]{BockleThakur2017}. These are the factorization of $L_{K_\wp}(u)$ and the description of $\lambda_{K_\wp}$ as the degree of its reduction modulo $p$. Remark~\ref{rem:more-indices} also uses Proposition~\ref{prop:full-digit}. Part~(c) uses only Theorem~\ref{thm:h63}(a), Step~1 of Section~\ref{sec:h63}, Remark~\ref{rem:cartier} and the Cartier criterion for ordinariness.
+  \item Hypothesis~6.1(1) for primes $q>3$ remains open; Section~\ref{sec:open} explains why the ternary Pl\"ucker argument does not directly extend.
+\end{itemize}
+
+\subsection{Notation}
+We write the polynomial ring $\Fq[t]$ out in full. The letters $A$, $B$, $C$, $D$, $E$, $L$, $M$, $N$, $P$, $R$, $b$, $c$, $h$, $s$ are local to each proof and are redefined there; in particular $D=q-1$ in Sections~\ref{sec:prelim} and~\ref{sec:digits}, while in Section~\ref{sec:h63} we write $h=q-1$ and $D$ denotes a matrix size. In Section~\ref{sec:h63}, $k_m$ always denotes the length-$m$ word of ones; $\kappa_s(k)$ always denotes the folded exponent of Theorem~\ref{thm:folding}.
+
+\section{Preliminaries and the multivariate representation}\label{sec:prelim}
+
+We record the two main external inputs used in Section~\ref{sec:h63} and the elementary multivariate representation used throughout Sections~\ref{sec:digits} and \ref{sec:ternary}.
+
+\subsection{External inputs}
+
+\begin{proposition}[Determinant formula; B\"ockle {\cite{Bockle2014}} (see \S\S8--9, as cited in {\cite[p.~971]{BockleThakur2017}})]\label{prop:det}
+Let $q$ be any prime power, $k = \sum_{n\ge 0} c_n q^n > 0$ with $0\le c_n < q$, and $d = \lfloor \ell(k)/(q-1)\rfloor$. Put
+\[
+  g(X) = \prod_{n\ge 0} (t^{q^n}-X)^{c_n} = \sum_{j\ge 0} g_j X^j \in \Fq[t][X],
+\]
+and let $M_k = (g_{jq-i})_{1\le i,j\le d}$ (with $g_r=0$ for $r<0$ or $r>\ell(k)$, and empty determinant $1$). Then $\zeta(-k,X) = \det(1-XM_k)$. In particular, if $k$ is optimum then $\Sbar(k) = S_d(-k) = \det(-M_k)$.
+\end{proposition}
+
+\begin{proposition}[Hayes $L$-functions; cf.\ {\cite{Hayes1965,Rhin1972}} and {\cite[Lemma~3.1]{Gorodetsky2020}}]\label{prop:hayes}
+Let $q$ be a prime power, let $M\in \Fq[X]$ be a monic polynomial, and let $\ell\ge 0$. Consider the Hayes group
+\[
+  G = (\Fq[X]/M)^\times \times \bigl(1 + u\Fq[u]/(u^{\ell+1})\bigr),
+\]
+where a monic polynomial $f\in \Fq[X]$ with $\gcd(f,M)=1$ maps to $(f\bmod M,\, f^*(u)\bmod u^{\ell+1})$ with $f^*(u) = u^{\deg f} f(1/u)$. Let $\chi$ be a non-principal character of $G$, extended by $0$ to polynomials not coprime to $M$, and set $C = \deg M + \ell$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $L(z,\chi) = \sum_{f\text{ monic}} \chi(f) z^{\deg f}$ is a polynomial of degree at most $C-1$ whose reciprocal zeros all have absolute value at most $\sqrt{q}$.
+  \item For every $m\ge 1$, letting $\Lambda(f)$ denote the polynomial von Mangoldt function,
+  \[
+    \Bigl|\sum_{\substack{f\text{ monic}\\\deg f = m}} \Lambda(f)\chi(f)\Bigr| \le (C-1)q^{m/2}, \qquad
+    \Bigl|\sum_{\substack{P\text{ monic irred.}\\\deg P = m}} \chi(P)\Bigr| \le \frac{(C+1)q^{m/2}}{m}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Remarks on (a) and (b)]
+The external input is the bound $|\alpha|\le\sqrt q$ for the reciprocal zeros of $L(z,\chi_0)$ with $\chi_0$ primitive and non-principal. The degree bound is elementary. For $h\ge C$, as $f$ runs over monic polynomials of degree $h$, the pair $(f\bmod M,\ f^*\bmod u^{\ell+1})$ takes every value in $(\Fq[X]/M)\times\bigl(1+u\Fq[u]/(u^{\ell+1})\bigr)$ exactly $q^{h-C}$ times. Indeed, fix the $\ell$ coefficients below the leading term. The $h-\ell$ free low coefficients then give an affine surjection onto the residues modulo $M$, since $h-\ell\ge\deg M$. As $\chi$ vanishes outside $G$, we get $\sum_{\deg f=h}\chi(f)=q^{h-C}\sum_{x\in G}\chi(x)=0$.
+
+By the Chinese remainder theorem we may lower each prime-power modulus, and the truncation length, as far as $\chi$ permits. The resulting primitive character $\chi_0$ is non-principal, since its pullback to $G$ is $\chi$. Then $L(z,\chi)=L(z,\chi_0)\prod_V\bigl(1-\chi_0(V)z^{\deg V}\bigr)$, the product running over monic primes $V\mid M$ that do not divide the conductor of $\chi_0$. Raising the exponent of a prime already in the conductor, or enlarging $\ell$, adds no Euler factor. The extra reciprocal zeros have modulus $1$, and $\deg L(z,\chi_0)+\sum_V\deg V\le \deg M+\ell-1=C-1$, so (a) holds for $\chi$. For $M=1$ there is no finite factor.
+
+The first bound follows from the identity
+\[
+  z\frac{L'(z,\chi)}{L(z,\chi)} = \sum_{m\ge 1}\Bigl(\sum_{\deg f=m}\Lambda(f)\chi(f)\Bigr)z^m
+\]
+from the Euler product. Writing $L(z,\chi)=\prod_i(1-\alpha_iz)$, the coefficient of $z^m$ on the left is $-\sum_i\alpha_i^m$, and $|\alpha_i|\le\sqrt q$ for the at most $C-1$ reciprocal zeros. For the second, prime powers $P^r$ ($r\ge 2$) of degree $m$ contribute at most $\sum_{1\le s\le \lfloor m/2\rfloor} q^s < \frac{q}{q-1}q^{m/2} \le 2q^{m/2}$; adding $(C-1)q^{m/2}$ and dividing by $m$ gives $(C+1)q^{m/2}/m$.
+\end{proof}
+
+\subsection{The multivariate lift}
+
+Following the multivariate approach of \cite[proof of Theorem~4.6]{BockleThakur2017}, let $q$ be any prime power, $D = q-1$, and $k = \sum_{i=0}^m c_i q^i > 0$ with $0\le c_i\le D$. Write $\ell(k) = dD + r$ with $0\le r < D$. Introduce indeterminates $X_0,\dots,X_m$ and $Y_0,\dots,Y_d$, set $L(X) = \sum_{j=0}^d Y_j X^j$, and define
+\begin{equation}\label{eq:F-def}
+  F(X_0,\dots,X_m) = \bigl[Y_0^D\cdots Y_{d-1}^D Y_d^r\bigr] \prod_{i=0}^m L(X_i)^{c_i} \in \Fq[X_0,\dots,X_m].
+\end{equation}
+Define also
+\[
+  \mathcal{P}(X_0,\dots,X_m) = \prod_{0\le i < j \le m} (X_j - X_i)^{\max(0,\, c_i+c_j-D)}.
+\]
+
+\begin{lemma}\label{lem:multivar}
+In the notation above:
+\begin{enumerate}[label=(\alph*)]
+  \item $S_d(-k) = (-1)^d F(t, t^q, \dots, t^{q^m})$.
+  \item $\mathcal{P}(X_0,\dots,X_m)$ divides $F(X_0,\dots,X_m)$ in $\Fq[X_0,\dots,X_m]$.
+  \item $F$ is homogeneous of total degree $\gamma(\ell(k)) = D\frac{d(d-1)}{2} + dr$, where $\gamma(x) = \sum_{0\le a < x}\lfloor a/D\rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Expanding $a(t)^k = \prod_{i=0}^m a(t^{q^i})^{c_i}$ for $a(t) = t^d + \sum_{j=0}^{d-1} a_j t^j$ ($a_j\in\Fq$) and summing over $(a_0,\dots,a_{d-1})\in\Fq^d$, each monomial $\prod_{j=0}^{d-1} a_j^{e_j}$ sums to $0$ unless every $e_j$ is a positive multiple of $D$, in which case the sum is $(-1)^d$. Since $\sum_{j=0}^{d-1} e_j \le \ell(k) = dD + r < (d+1)D$, the only surviving tuple is $e_0 = \dots = e_{d-1} = D$, forcing $Y_d$ to appear with exponent $r$.
+
+(b) Work in $\Fq[X_0,\dots,X_m,Y_0,\dots,Y_d]/(Y_0^q,\dots,Y_d^q)$; this quotient does not affect the coefficient of $Y_0^D\cdots Y_{d-1}^D Y_d^r$, and satisfies $L(X)^q = 0$. For $i<j$, substitute $X_j = X_i + Z$ and expand
+\[
+  L(X_i)^{c_i} L(X_i+Z)^{c_j} = \sum_{a=0}^{c_j} \binom{c_j}{a} L(X_i)^{c_i+c_j-a}\bigl(L(X_i+Z)-L(X_i)\bigr)^a.
+\]
+The $a$-th term is divisible by $Z^a$ and vanishes whenever $c_i+c_j-a \ge q$, i.e.\ $a < c_i+c_j-D$. Hence $(X_j-X_i)^{\max(0,c_i+c_j-D)}$ divides $F$. Since the linear forms $X_j-X_i$ ($i<j$) are pairwise non-associate irreducibles, their product $\mathcal{P}$ divides $F$.
+
+(c) Every monomial in $Y_0^D\cdots Y_{d-1}^D Y_d^r$ uses $D$ factors of $X$-degree $j$ for each $0\le j<d$ and $r$ factors of $X$-degree $d$, giving total $X$-degree $D\sum_{j=0}^{d-1} j + dr = \gamma(\ell(k))$.
+\end{proof}
+
+\begin{remark}[Non-vanishing without the Carlitz--Sheats theorem]\label{rem:nonvanishing}
+In the notation above, suppose every digit satisfies $c_i<p$. This covers every $k$ when $q=p$ is prime, and every $k$ with digits in $\{0,1\}$ for any $q$. Distribute the weight multiset $\{\lfloor a/D\rfloor : 0\le a<\ell(k)\}$ ($D$ copies of $0,\dots,d-1$ and $r$ copies of $d$) in increasing order: row $0$ gets the $c_0$ smallest weights, row $1$ the next $c_1$, and so on. Let $w_i^*$ be the sum of row $i$, and let $n_{ij}^*$ be the number of copies of weight $j$ in row $i$. Then $S_d(-k)$ has degree $\sum_i q^iw_i^*$ and leading coefficient $(-1)^d\prod_i\bigl(c_i!/\prod_j n_{ij}^*!\bigr)$, which is a unit in $\Fp$. In all these cases $k$ is optimum and $d=L(k)$, so $\Sbar(k)=S_d(-k)\ne0$. For prime $q$ this is due to Carlitz (see \cite[\S2.2]{BockleThakur2017}); the proof below is a short self-contained argument that does not invoke the Carlitz--Sheats degree theorem.
+\end{remark}
+
+\begin{proof}
+By \eqref{eq:F-def}, $F$ is the sum, over count matrices $n=(n_{ij})$ with row sums $c_i$ and column sums $(D,\dots,D,r)$, of $\prod_i\binom{c_i}{n_{i0},\dots,n_{id}}\prod_iX_i^{w_i(n)}$, where $w_i(n)=\sum_j jn_{ij}$. At $X_i=t^{q^i}$, each count matrix gives a single power of $t$, of degree $T(n)=\sum_iq^iw_i(n)$. If rows $i<i'$ hold weights $a$ in row $i$ and $b$ in row $i'$ with $a>b$, exchanging them raises $T$ by $(q^{i'}-q^i)(a-b)>0$. So every maximizer of $T$ has no inversion, and exactly one count matrix, the sorted one $n^*$, has no inversion. Hence the top coefficient of $F(t,t^q,\dots,t^{q^m})$ is the multinomial product for $n^*$, with no cancellation, and it is a unit since $c_i<p$. Lemma~\ref{lem:multivar}(a) gives the degree and leading coefficient of $S_d(-k)$. Every $k$ is optimum for prime $q$. If $q=p^e$ and every $c_i<p$, then $p^jc_i<p^{j+1}\le q$ for $0\le j<e$, so multiplying by $p^j$ makes no carries, $\ell(p^jk)=p^j\ell(k)\ge\ell(k)$, and $k$ is optimum.
+\end{proof}
+
+
+\begin{proposition}[Normalized full-digit identity; cf.\ {\cite[Theorem~5.9]{BockleThakur2017}}]\label{prop:full-digit}
+Let $q$ be any prime power and $k'=\sum_{j\ge0}c_jq^j$ with $0\le c_j\le q-1$ and $c_{j_0}=q-1$. Put $k=k'-(q-1)q^{j_0}$ and write $\ell(k)=d(q-1)+r$ with $0\le r<q-1$. Set $S_0(0)=\Sbar(0)=R(0)=1$. Then, without any optimality assumption,
+\[
+  S_{d+1}(-k')=(-1)^{1+\sum_{j<j_0}c_j}\,S_d(-k)\prod_{j<j_0}[j_0-j]^{q^jc_j}\prod_{j>j_0}[j-j_0]^{q^{j_0}c_j},
+\]
+and the two products equal $R(k')/R(k)$. In particular, $S_{d+1}(-k')\ne0$ if and only if $S_d(-k)\ne0$. Hence $k'$ is optimum if and only if $k$ is optimum, where $k=0$ counts as optimum. In that case
+\[
+  \frac{\Sbar(k')}{R(k')}=(-1)^{1+\sum_{j<j_0}c_j}\,\frac{\Sbar(k)}{R(k)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $F'$ and $F$ for the polynomials \eqref{eq:F-def} of $k'$ and $k$, with $F=1$ for $k=0$. In the regular factor of $k'$, the pair $\{j,j_0\}$ has exponent $c_j$. So Lemma~\ref{lem:multivar}(b) gives $F'=gH$ with $H\in\Fq[X_0,\dots,X_m]$ and
+\[
+  g=\prod_{j<j_0}(X_{j_0}-X_j)^{c_j}\prod_{j>j_0}(X_j-X_{j_0})^{c_j}.
+\]
+The weights for $k'$ are $q-1$ copies of $0,\dots,d$ and $r$ copies of $d+1$. The full row $j_0$ receives $q-1$ of them, so the degree of $F'$ in $X_{j_0}$ is at most $r(d+1)+(q-1-r)d=\ell(k)$. The polynomial $g$ has degree exactly $\ell(k)$ in $X_{j_0}$, with leading coefficient $(-1)^{\sum_{j>j_0}c_j}$. Hence $H$ does not involve $X_{j_0}$. The coefficient of $X_{j_0}^{\ell(k)}$ in $F'$ comes from giving row $j_0$ all $r$ weights $d+1$ and $q-1-r$ weights $d$. The other rows then receive exactly the weights for $k$, so
+\[
+  (-1)^{\sum_{j>j_0}c_j}H=[X_{j_0}^{\ell(k)}]F'=\tbinom{q-1}{r}F=(-1)^rF .
+\]
+Here $\binom{q-1}{r}=(-1)^r$ in characteristic $p$, since $(1+Z)^{q-1}=(1+Z^q)/(1+Z)=\sum_{i=0}^{q-1}(-1)^iZ^i$. This holds even when $F=0$. Now specialize $X_j=t^{q^j}$. Lemma~\ref{lem:multivar}(a) gives $S_{d+1}(-k')=(-1)^{d+1}F'(t,\dots)$ and $S_d(-k)=(-1)^dF(t,\dots)$. In $\Fq$ we have $(-1)^r=(-1)^{\ell(k)}=(-1)^{\sum_{j\ne j_0}c_j}$, so the sign is $(-1)^{1+\sum_{j<j_0}c_j}$. The specialized $g$ is the displayed product of brackets, since $t^{q^j}-t^{q^{j_0}}=[j-j_0]^{q^{j_0}}$ for $j>j_0$. It equals $R(k')/R(k)$, because the pairs without $j_0$ have the same exponents for $k$ and $k'$. For the last assertions, $\deg_X\zeta(-k,X)=L(k)$ by the Carlitz--Sheats degree theorem. So $k$ is optimum exactly when $S_{\lfloor\ell(k)/(q-1)\rfloor}(-k)\ne0$, and then this coefficient is $\Sbar(k)$. For $k=0$, $S_0(0)=1$ forces $S_1(-k')\ne0$, so $k'$ is optimum.
+\end{proof}
+
+\begin{remark}[The printed {\cite[(5.1)]{BockleThakur2017}} and Corollary~5.10]\label{rem:bt-full-digit}
+The identity and the idea of its proof are due to B\"ockle and Thakur \cite[pp.~984--985]{BockleThakur2017}. The printed (5.1) differs in three details. Its second product stops at $j-j_0$, but it must run over all $j>j_0$. Its exponent there is $q^{j-j_0}c_j$ instead of $q^{j_0}c_j$. Its sign lacks one factor $-1$, because (5.2) and its analogue for $S_d(-k)$ omit the signs of \cite[Theorem~4.2]{BockleThakur2017}. For example, at $q=3$ and $k'=7$ we have $j_0=1$, $k=1$ and $d=0$. Then $S_1(-7)=t^3-t=[1]$, whereas the printed sign gives $-[1]$.
+
+For optimum $k$, Proposition~\ref{prop:full-digit} gives the first assertion of \cite[Corollary~5.10]{BockleThakur2017}. As printed, that assertion compares leading sums with no optimality condition, and then it can fail. Take $q=9$, $k=273$ and $k'=6105$, with base-$9$ digits $(3,3,3)$ and $(3,3,3,8)$ from the units position. The digit sums of $3k$ and $3k'$ are $3$ and $11$, so $L(k)=0$ and $L(k')=1$, and neither word is optimum. Thus $\Sbar(k)=S_0(-k)=1=R(k)$. But $\deg R(k')=9\cdot9^3=6561$, while $\Sbar(k')=S_1(-k')$ has degree $4617$, so $\Sbar(k')/R(k')\notin\Fq^\times$. The conclusion is the same with $\Rbar$ in place of $R$, since $\Rbar(k)=1$ and $\deg\Rbar(k')=2187$. Here Proposition~\ref{prop:full-digit} compares $S_2(-k')=0$ with $S_1(-k)=0$. Only the optimum case is used below.
+\end{remark}
+\section{The digit criterion, folding rule, and bracket-ratio theorem}\label{sec:digits}
+
+\subsection{Proof of Theorem~\ref{thm:digits}}
+
+By Lemma~\ref{lem:multivar}, $H = F/\mathcal{P} \in \Fq[X_0,\dots,X_m]$ is homogeneous of degree
+\[
+  \Delta = \gamma(\ell(k)) - \sum_{0\le i < j \le m} \max(0,\, c_i+c_j-D),
+\]
+and specializing $X_i = t^{q^i}$ gives $\Sbar(k)/R(k) = (-1)^d H(t, t^q, \dots, t^{q^m}) \ne 0$ (since $k$ is optimum; for prime $q$ see also Remark~\ref{rem:nonvanishing}). If $\Delta=0$, then $H$ is constant, so $\Sbar(k)/R(k)\in \Fq^\times$. If $\Delta>0$, every monomial in $H(t,t^q,\dots,t^{q^m})$ has degree at least $\Delta>0$, so $t^\Delta$ divides $\Sbar(k)/R(k)$ and the quotient is non-constant. Thus $\Sbar(k)/R(k)\in\Fq^\times \iff \Delta = 0$.
+
+Extend $\gamma$ to real $x\ge 0$ by $\gamma(x) = D\frac{h(h-1)}{2} + h(x-Dh)$ where $h=\lfloor x/D\rfloor$. Then $\gamma(x+D)-\gamma(x) = x$. Removing a digit $0$ does not change $\Delta$. Removing a digit $c_j=D$ decreases $\gamma(\ell(k))$ by $\ell(k)-D$ and removes pair terms totaling $\sum_{i\ne j} \max(0, c_i+D-D) = \ell(k)-D$, leaving $\Delta$ unchanged (compare \cite[Corollary~5.10]{BockleThakur2017}). We may therefore restrict to the $n$ interior digits $c_1,\dots,c_n \in \{1,\dots,D-1\}$, with $A = \sum_{i=1}^n c_i$ and $B = nD - A$.
+
+If there are no interior digits, then $\Delta=A=B=0$. Otherwise fix $A\in [0,nD]$ and consider the slice $\Sigma_A = \{x\in [0,D]^n : \sum x_i = A\}$. On $\Sigma_A$, $\gamma(A)$ is constant and each term $-\max(0, x_i+x_j-D)$ is concave, so $\Delta$ is concave on $\Sigma_A$. Every extreme point of $\Sigma_A$ has at most one coordinate strictly between $0$ and $D$ (otherwise two interior coordinates can be perturbed in opposite directions); by the deletion invariance above, $\Delta = 0$ at every extreme point. Hence $\Delta\ge 0$ on $\Sigma_A$.
+
+Next, complementation $x_i \mapsto D-x_i$ preserves $\Delta$. Indeed, writing $A = hD + r$ ($0\le r < D$), a direct check (distinguishing $r=0$ and $0<r<D$) gives
+\[
+  \gamma(A) - \gamma(nD-A) = (n-1)\bigl(A - \tfrac{nD}{2}\bigr),
+\]
+and since $\max(0,u) - \max(0,-u) = u$,
+\[
+  \sum_{i<j}\bigl(\max(0,x_i+x_j-D) - \max(0,D-x_i-x_j)\bigr) = \sum_{i<j}(x_i+x_j-D) = (n-1)\bigl(A - \tfrac{nD}{2}\bigr).
+\]
+
+If $A\le D$, then $\gamma(A)=0$ and all pair terms vanish, so $\Delta=0$. By complementation, $B\le D$ also gives $\Delta=0$. Conversely, suppose $A>D$ and $B>D$. By complementation we may assume $A\le nD/2$. At the constant vector $x^* = (A/n,\dots,A/n)\in \Sigma_A$, we have $x_i^*+x_j^* = 2A/n \le D$, so all pair terms vanish and $\Delta(x^*) = \gamma(A) > 0$ (as $A>D$). Every strictly interior point $c\in (0,D)^n\cap \Sigma_A$ can be written as $c = \lambda x^* + (1-\lambda)y$ with $\lambda\in (0,1)$ and $y\in \Sigma_A$ (taking $y = (c-\lambda x^*)/(1-\lambda)$ for small $\lambda>0$). By concavity, $\Delta(c) \ge \lambda \Delta(x^*) + (1-\lambda)\Delta(y) > 0$. This proves the main equivalence.
+
+\emph{Deduction of (a) and (b).} For Hypothesis~6.1(3), suppose a sub-multiset of non-zero digits has sum at least $q=D+1$ and every pair sums to at most $D$. Then there are at least three such digits, none equal to $D$. Let $a$ be the largest; every other digit in the sub-multiset is at most $D-a$, so its complement is at least $a$. Hence $B \ge (D-a) + 2a = D+a > D$ and $A \ge q > D$, so $k$ is irregular. (The converse fails: at $q=5$, five digits $3$ give $A=15, B=5$, so $k$ is irregular with no such sub-multiset.) For $q=4$, $D=3$: with $a$ digits $1$ and $b$ digits $2$, we have $A = a+2b$ and $B = 2a+b$, so $\min(A,B) > 3 \iff a+2b\ge 4$ and $2a+b\ge 4$.
+The minimal solutions $(a,b)\in\mathbb{Z}_{\ge 0}^2$ of these two inequalities are $(4,0)$, $(2,1)$, $(1,2)$, and $(0,4)$. The last one does not occur for optimum $k$: doubling $k$ in base $4$ produces a carry exactly at the digits $2$ and $3$ (since the incoming carry from the previous position is at most $1$ and $2\cdot 1 + 1 < 4$), so if $k$ has $c$ digits $3$ then $\ell(2k) = 2\ell(k) - 3(b+c) = 2a+b+3c$, and $k$ is optimum if and only if $\lfloor (a+2b)/3\rfloor \le \lfloor (2a+b)/3\rfloor$. For $a=0$, the inequality $\lfloor 2b/3\rfloor \le \lfloor b/3\rfloor$ forces $b\le 1$. Hence for optimum $k$ the two inequalities hold if and only if $(a,b)\ge (4,0)$, $(2,1)$, or $(1,2)$ componentwise, giving (b). \qed
+
+\subsection{Proof of Theorem~\ref{thm:folding}}
+
+Let $q=p$ be prime, $D=p-1$, and let $\alpha\in\Fbar_p$ be a root of $P$ ($\deg P = s$). Set $t = \alpha + u$, so $X_i = (\alpha+u)^{p^i} = y_i + u^{p^i}$ where $y_i = \alpha^{p^i}$ depends only on $i\bmod s$. Since $\Fp$ is perfect, $v_P(\Sbar(k)) = \ord_u \Sbar(k)(\alpha+u)$.
+
+In the truncated polynomial ring $\Fbar_p[Y_0,\dots,Y_d]/(Y_0^p,\dots,Y_d^p)$, the top homogeneous component of degree $(d+1)D$ is one-dimensional, spanned by $\prod_{j=0}^d Y_j^D$. By Frobenius, an invertible linear change of variables $Z_j=\sum_kA_{jk}Y_k$ satisfies $Z_j^p=\sum_kA_{jk}^pY_k^p$, so it preserves the ideal $(Y_0^p,\dots,Y_d^p)$, induces a graded automorphism of the quotient, and acts on this top space by a non-zero scalar. Introducing $Y_d^{D-r}$ in \eqref{eq:F-def}, $F(X_0,\dots,X_m)$ is the coefficient of $\prod_{j=0}^d Y_j^D$ in $Y_d^{D-r} \prod_{i=0}^m L(X_i)^{c_i}$.
+
+For each distinct center $y\in\{\alpha,\alpha^p,\dots,\alpha^{p^{s-1}}\}$, expand $L(y+v) = \sum_{a=0}^d L_{y,a} v^a$, where $L_{y,a}$ is the $a$-th Hasse derivative of $L$ at $y$ (a linear form in $Y_0,\dots,Y_d$). Then
+\[
+  \prod_{i=0}^m L(y_i + u^{p^i})^{c_i} = \prod_{i=0}^m \Bigl(\sum_{a=0}^d L_{y_i,a} u^{a p^i}\Bigr)^{c_i}.
+\]
+Because $L_{y,a}^p = 0$ modulo $(Y_0^p,\dots,Y_d^p)$, no form $L_{y,a}$ may be chosen more than $D$ times across all indices $i$ sharing center $y$. First minimize the exponent of $u$ subject only to these capacity constraints; this gives a candidate order, whose coefficient may vanish. Each center $y$ can be treated independently: since $p^i$ strictly increases with $i$, the unique minimum-cost allocation assigns orders $a=0,1,2,\dots$ in full blocks of $D$, giving the smallest available orders to the largest indices $i$ in the residue class of $y$. To see this, first move any occupied order into a vacant lower slot, then exchange any two inverted orders at distinct indices; both steps strictly lower the $u$-exponent. Enough orders are available since $\ell(k)<(d+1)D$. Uniqueness refers to the number of copies of each order at each index; permutations are counted by the multinomials. For each $i$, the indices $j>i$ with $j\equiv i\pmod s$ consume the first $b_i$ slots at center $y_i$, so index $i$ receives slots $b_i, b_i+1, \dots, b_i+c_i-1$, contributing $p^i(\gamma(b_i+c_i)-\gamma(b_i))$ to the $u$-exponent. Moreover, the multinomial coefficient at each index $i$ is non-zero modulo $p$ because $c_i < p$.
+
+Let $a_y = \lfloor (\sum_{i:y_i=y} c_i)/D \rfloor$ be the number of full blocks of $D$ at center $y$, and let $c'_y = (\sum_{i:y_i=y} c_i) \bmod D \in \{0,\dots,D-1\}$ be the residual digit of $\kappa_s(k)$ at $y$. Set $\mathfrak{B}(X) = \prod_y (X-y)^{a_y}$; its degree is $\sum_y a_y \le \lfloor \ell(k)/D\rfloor = d$. A polynomial $L$ of degree at most $d$ is annihilated by all forms $L_{y,j}$ ($0\le j < a_y$) if and only if $\mathfrak{B}(X)\mid L(X)$. Thus this kernel has dimension $(d+1)-\deg\mathfrak{B}$, proving that the $\deg\mathfrak{B}$ forms $\{L_{y,j} : 0\le j < a_y\}$ are linearly independent. For $\mathfrak B=1$ take $R'=0$. For any $L$ of degree at most $d$, divide by the monic polynomial $\mathfrak B$: $L=\mathfrak BM+R'$ with $\deg R'<\deg\mathfrak B$ and $\deg M\le d':=d-\deg\mathfrak B$. The coefficients $M_0,\dots,M_{d'}$ of $M$ are linear forms in $Y_0,\dots,Y_d$, with $M_{d'}=Y_d$. The forms $L_{y,j}$ ($j<a_y$) determine $R'$ by Hermite interpolation, that is, by reduction modulo each $(X-y)^{a_y}$ and the Chinese remainder theorem. So they and $M_0,\dots,M_{d'}$ form a basis. This holds also when $a_y\ge p$: the vanishing of $L_{y,j}$ for $j<a_y$ says exactly that $v^{a_y}$ divides $L(y+v)$, and Hasse derivatives involve no factorials.
+
+In the quotient modulo $p$-th powers, the product $\prod_y \prod_{j=0}^{a_y-1} L_{y,j}^D$ annihilates every positive power of those basis coordinates, so we may restrict all remaining factors to the kernel $R'=0$, that is, $L=\mathfrak BM$. On this kernel, for each $y$ with $c'_y>0$, $L_{y,a_y} = \bigl(\prod_{y'\ne y}(y-y')^{a_{y'}}\bigr) M(y)$ is a non-zero scalar multiple of $M(y)$, appearing with multiplicity $c'_y$. Also, $Y_d$ equals the coefficient $M_{d'}$ of $X^{d'}$ of $M$. Since $\sum_y c'_y = \ell(k) - D\deg\mathfrak{B} = d'D + r$, the coefficient of the power of $u$ of this candidate minimum order in $\Sbar(k)(\alpha+u)$ is a non-zero scalar times $\Sbar(\kappa_s(k))(\alpha)$ (a non-zero scalar when $d'=0$, since then $\Sbar(\kappa_s(k))=1$).
+
+Finally, for $i<j$, $X_j - X_i = (\alpha^{p^j}-\alpha^{p^i}) + (u^{p^j}-u^{p^i})$ has $u$-order $p^i$ if $i\equiv j\pmod s$ and $0$ otherwise. Subtracting $v_P(R(k))$ yields $v_P(I(k))\ge \beta_s(k)$ with strict inequality iff $P\mid \Sbar(\kappa_s(k))$. To see $\beta_s(k)\ge 0$, note that $\mu_c(x) = \gamma(x+c)-\gamma(x)$ is superadditive in $x$ (writing $x=hD+r_0$, $\mu_c(x) = hc + \max(0, r_0+c-D)$ counts integers in $[0,x)$ whose residue mod $D$ lies in $[D-c, D)$, which is minimized over intervals of length $x$ by $[0,x)$, since the $h$ complete periods contribute $hc$ and at most $D-c$ of the remaining $r_0$ integers miss those residues), so $\mu_{c_i}(b_i)\ge \sum_{j>i,\, j\equiv i(s)} \mu_{c_i}(c_j) = \sum \max(0, c_i+c_j-D)$. This proves (a).
+
+For (b), every $[n] = \prod_{s\mid n} E_s$, so by M\"obius inversion each $E_s$ is a ratio of brackets, hence $\prod_s E_s^{m_s}$ is a ratio of brackets. If $P\mid U$ with $\deg P = s$, then $v_P(I(k)) > m_s \ge \beta_s(k)$, so $P\mid \Sbar(\kappa_s(k))$ by (a); since $\kappa_s(k) < p^s-1$ and $P\mid \Sbar(\kappa_s(k))$ forces $\kappa_s(k) > 0$, $P$ is exceptional for $\kappa_s(k)$. By definition of $m_s$, some prime of degree $s$ does not divide $U$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:ratios}}
+
+If $k$ is regular, then $\Sbar(k)$ is a non-zero constant times $R(k) = \prod_{i<j}[j-i]^{p^i \max(0,c_i+c_j-D)}$, a product of brackets. Suppose conversely that $k$ is irregular. We show that $\Sbar(k)$ cannot be a constant times a ratio of brackets.
+
+Use $F$, $\mathcal{P}$, and $H=F/\mathcal{P}$ from Section~\ref{sec:prelim}, and write $F_j, \mathcal{P}_j, H_j$ for the same construction applied to the prefix $(c_0,\dots,c_j)$ (with $F_{-1}=\mathcal{P}_{-1}=H_{-1}=1$ and the same values for every all-zero prefix).
+
+\emph{Step 1: No coordinate or diagonal factors.} Expand \eqref{eq:F-def}. Each monomial of $F$ assigns to rows of lengths $c_0,\dots,c_m$ the weights $0,1,\dots,d-1$, each $D$ times, and $d$, $r$ times. Every product of row multinomials is non-zero modulo $p$ since $c_i<p$. Order the rows with row $i$ first and row $j$ second ($i\ne j$). Assigning the smallest remaining weights greedily gives the unique lexicographically minimal exponent vector in $(X_i, X_j, \dots)$, and a single count matrix attains it. Its $X_i$-exponent is $0$ and its $X_j$-exponent is $\max(0, c_i+c_j-D)$. Indeed, only weights $0$ and $1$ are used, as $c_i+c_j\le 2D$. If $c_i+c_j>D$, then $\ell(k)\ge c_i+c_j$. So either $d\ge 2$, or $d=1$ with $r\ge c_i+c_j-D$, and there are enough copies of weight $1$. Setting $X_i=0$ turns the corresponding difference into $\pm X_j$, and no other factor of $\mathcal{P}|_{X_i=0}$ is divisible by $X_j$. Thus $F|_{X_i=0}\ne 0$ and $\ord_{X_j}(F|_{X_i=0}) = \max(0,c_i+c_j-D) = \ord_{X_j}(\mathcal{P}|_{X_i=0})$. Hence $X_i\nmid H$ and $(X_j-X_i)\nmid H$ for all $i\ne j$. The same holds for every prefix $H_j$, with the one-variable case immediate from $H_0=1$.
+
+\emph{Step 2: First irregular prefix.} Since $k$ is irregular, $\deg H > 0$ by Theorem~\ref{thm:digits}. Let $j$ be the smallest index with $h := \deg H_j > 0$. Then $\deg H_{j-1} = 0$, and $c_j\in \{1,\dots,D-1\}$ (digits $0$ and $D$ do not change $\Delta$). By Theorem~\ref{thm:digits}, the interior digits of the prefix $0,\dots,j-1$ satisfy $\min(A_{j-1}, B_{j-1})\le D$. We bound $h$; this uses only that $h=\Delta$ depends on the interior digits and is invariant under complementing all of them (proof of Theorem~\ref{thm:digits}); the exponent $k$ and the polynomial $H_j$ themselves are not changed.
+Let $A'_{j-1}=\min(A_{j-1},B_{j-1})\le D$ and let $c'_j\in\{c_j, D-c_j\}$ be the corresponding (possibly complemented) last digit, so $1\le c'_j\le D-1$. Then $h\le \gamma(A'_{j-1}+c'_j)$ with $D<A'_{j-1}+c'_j\le 2D-1$ (the lower bound since $h>0$), whence $h \le (A'_{j-1}+c'_j) - D \le D-1 = p-2$. In particular $p\ge 3$ and $j\ge 2$ (since any two digits in $[0,D]$ have $\min(A_1,B_1)\le D$). Assigning the largest $c_j$ weights of the prefix $0,\dots,j$ to row $j$ leaves exactly the weight multiset of the prefix $0,\dots,j-1$. Hence the leading coefficient of $F_j$ in $X_j$ is a non-zero scalar times $F_{j-1}$, and that of $\mathcal{P}_j$ is $\mathcal{P}_{j-1}$. Since $H_{j-1}$ is constant, the highest term of $H_j$ in $X_j$ is $C X_j^h$ with $C\in\Fp^\times$.
+
+\emph{Step 3: Normalized expansion at infinity.} For any $G\in\Fp[X_0,\dots,X_m]$ whose specialization $G(t,t^p,\dots,t^{p^m})$ is non-zero, set $t = 1/u$ and divide by the leading Laurent term (including scalar) to obtain a power series $G^*\in 1 + u\Fp[[u]]$. This map is multiplicative on such $G$; it applies to $F,\mathcal{P},H$ and $F_j,\mathcal{P}_j,H_j$, whose specializations are $\pm\Sbar$, $R$ and their quotient for $k$ and for its prefix.
+Put $N = p^j$ and $M = (p-1)N = p^{j+1}-p^j$. We claim
+\begin{equation}\label{eq:inf-cong}
+  H^* \equiv H_j^* \pmod{u^M}.
+\end{equation}
+In $F(t,t^p,\dots)$, the unique highest $t$-degree term assigns weights in non-decreasing order to rows $0,1,\dots,m$. For any allocation that differs from this array in some row $>j$, let $r>j$ be the largest such row. All higher rows agree, so row $r$ has given a larger weight to an earlier row. Thus there is an inverted pair of weights $w_1<w_2$ with $w_1$ in row $r$ and $w_2$ in some row $r'<r$; swapping them increases the $t$-degree by $(w_2-w_1)(p^r-p^{r'})\ge p^{j+1}-p^j = M$, so the original allocation has $t$-degree at least $M$ below the maximum. Thus all terms differing on rows $>j$ vanish modulo $u^M$ in $F^*$, and the remaining terms give $F_j^*$ after normalization (the suffix rows contribute the same multinomial factor and leave exactly the prefix weight multiset). For $\mathcal{P}^*$, each factor $(X_b-X_a)^* = 1 - u^{p^b-p^a}$ is $\equiv 1\pmod{u^M}$ whenever $b>j$. Dividing gives \eqref{eq:inf-cong}.
+
+Now suppose $\Sbar(k)$ is a constant times a ratio of brackets $\prod [n]^{m_n}$. Since $R(k)$ is a product of brackets, $H^* = \prod_n (1-u^{p^n-1})^{m'_n}$ for some $m'_n\in\mathbb{Z}$. All products here have finite support. For any $n\ge 1$, $(1-u^{p^n-1})^{p^j} = 1 - u^{p^j(p^n-1)} \equiv 1\pmod{u^M}$, so each such factor is a unit modulo $u^M$, and we may replace each $m'_n$ by its residue in $\{0,\dots,p^j-1\}$. Expanding these residues in base $p$ and discarding factors with $u$-exponent $\ge M$ yields
+\begin{equation}\label{eq:bracket-cong}
+  H_j^* \equiv \prod_{0\le a < b \le j} \bigl(1 - u^{p^b-p^a}\bigr)^{e_{ab}} \pmod{u^M}, \qquad 0\le e_{ab} < p.
+\end{equation}
+Note that the exponents $p^b-p^a$ ($0\le a<b\le j$) are pairwise distinct: $v_p(p^b-p^a)=a$ determines $a$, and then $p^b$ determines $b$.
+
+\emph{Step 4: Identification of $H_j$.} Set $z_i = u^{N-p^i}$ for $0\le i < j$. By homogeneity and Step~2, $H_j^* = C^{-1} H_j(z_0,\dots,z_{j-1},1)$, in which every positive $u$-exponent is at least $N - p^{j-1}$. If some $e_{ab}>0$ with $b<j$, the least such $p^b-p^a$ satisfies $p^b-p^a < p^{j-1} < (p-1)p^{j-1} = N - p^{j-1}$ (as $p\ge 3$) and appears on the right of \eqref{eq:bracket-cong} with coefficient $-e_{ab}\not\equiv 0\pmod p$, a contradiction. Thus $e_{ab}=0$ for all $b<j$, and \eqref{eq:bracket-cong} becomes
+\[
+  C^{-1} H_j(z_0,\dots,z_{j-1},1) \equiv \prod_{i=0}^{j-1} (1 - z_i)^{e_{ij}} \pmod{u^M}.
+\]
+For any monomial $\prod_{i=0}^{j-1} z_i^{\alpha_i}$ of total degree $l = \sum \alpha_i$ with $1\le l\le p-1$, its $u$-exponent is $lN - \sum_{i=0}^{j-1}\alpha_i p^i \in ((l-1)N, lN)$ since $0<\sum_i\alpha_ip^i\le(p-1)p^{j-1}<N$. By uniqueness of base-$p$ expansions all such monomials have distinct $u$-exponents strictly below $(p-1)N = M$. Any monomial of total degree $l\ge p$ has $u$-exponent at least $p(N-p^{j-1}) = M$. Hence the congruence identifies all coefficients of total degree at most $p-1$.
+
+If $\sum_{i=0}^{j-1} e_{ij} > h$, then since $h+1 \le p-1$ we may choose $0\le \alpha_i \le e_{ij}$ with $\sum \alpha_i = h+1$; its coefficient $(-1)^{h+1}\prod \binom{e_{ij}}{\alpha_i}$ is non-zero modulo $p$ (as $e_{ij}<p$), contradicting $\deg H_j = h$. Therefore $\sum_{i=0}^{j-1} e_{ij} \le h$, so both sides have degree at most $h\le p-2$ and agree identically as polynomials in $z_0,\dots,z_{j-1}$. Homogenizing gives
+\[
+  H_j(X_0,\dots,X_j) = C X_j^{h-\sum e_{ij}} \prod_{i=0}^{j-1} (X_j - X_i)^{e_{ij}}.
+\]
+Since $h>0$, $H_j$ is divisible by $X_j$ or by $X_j-X_i$ for some $i<j$, contradicting Step~1. \qed
+
+\subsection{Proof of Corollary~\ref{cor:both-factors}}\label{sec:both-factors-proof}
+
+For $s=1$ the fold $\kappa_1(k)$ is the single digit $\ell(k)\bmod D$, which is less than $p-1$. So $L(\kappa_1(k))=0$ and $\Sbar(\kappa_1(k))=1$, and Theorem~\ref{thm:folding}(a) gives $v_P(I(k))=\beta_1(k)$ at every linear prime $P$. For $s=1$ we have $b_i=\sum_{j>i}c_j$, so $b_i+c_i=b_{i-1}$, with $b_{-1}:=\ell(k)$. Let $T_i$ be the bracketed term of $\beta_1(k)$ at index $i$. The differences $\gamma(b_i+c_i)-\gamma(b_i)$ telescope to $\gamma(\ell(k))$, so $\sum_iT_i=\Delta(k)$. Each $T_i$ is non-negative by the superadditivity step in the proof of Theorem~\ref{thm:folding}(a), so $\beta_1(k)=\sum_ip^iT_i\ge\Delta(k)$. If $k$ is irregular, then $\Delta(k)\ge1$ by the proof of Theorem~\ref{thm:digits}. Finally, $R(k)$ is a product of brackets and $\prod_sE_s^{m_s}$ is a ratio of brackets. If $U$ were constant, $\Sbar(k)$ would be a constant times a ratio of brackets, and $k$ would be regular by Theorem~\ref{thm:ratios}, whose proof does not use Theorem~\ref{thm:folding}. For $p=2$ the irregular case is empty, since $D=1$ leaves no interior digits. \qed
+
+\section{Hypothesis~6.3 and the sharp simultaneous deletion theorem}\label{sec:h63}
+
+\subsection{Direct proof of Theorem~\ref{thm:h63}}
+
+For a function $F$ on a finite abelian group $G$ we write $\widehat F(\chi)=|G|^{-1}\sum_{x\in G}F(x)\overline{\chi(x)}$, so that $F=\sum_\chi\widehat F(\chi)\chi$.
+
+Write $h = q-1$. For $k_m = 1+q+\cdots+q^{m-1}$, multiplying by $p^j < q$ replaces every digit $1$ by $p^j$, so $k_m$ is optimum for every prime power $q$. Since $q>2$, $k_m = (q^m-1)/(q-1) < q^m-1$.
+
+\emph{Step 1: Matrix criterion.} Let $P\in \Fq[t]$ be monic irreducible of degree $m$ with root $\alpha\in\Fqm$. At $t=\alpha$, the polynomial $g(X)$ of Proposition~\ref{prop:det} specializes to $\prod_{n=0}^{m-1}(\alpha^{q^n}-X) = (-1)^m P(X)$. Setting $d=\lfloor m/h\rfloor$ and $H_d(P) = ([X^{qj-i}]P)_{1\le i,j\le d}$, Proposition~\ref{prop:det} gives $P\mid \Sbar(k_m) \iff \det H_d(P) = 0$. Put $D = \lfloor (m-1)/h\rfloor \ge 1$. If $h\mid m$, then $m = hd$ and the last column of $H_d(P)$ has entries $[X^{m+d-i}]P = \delta_{i,d}$, so $\det H_d(P) = \det H_D(P)$. If $h\nmid m$, then $D=d$. In all cases, $P\mid \Sbar(k_m) \iff \det H_D(P)=0$.
+
+\emph{Step 2: Coset condition.} Put $b = \lfloor D/q\rfloor + 1$, $N = qb$, and $c = N-D$. Since $D\ge 1$ and $q\ge 3$, we have $1\le b\le D$ and $1\le c\le q$. We have $N\le m$ for $b=1$ since $m\ge q$. For $b\ge2$, $D\ge q(b-1)$ and $h(b-1)\ge b$ give $m\ge qh(b-1)+1\ge qb+1$. Since $m\ge q\ge 3$, $P(0)\ne 0$. Suppose
+\begin{equation}\label{eq:coset}
+  P(X)/P(0) \equiv A(X)B(X)^q \pmod{X^N}, \qquad A(0)=B(0)=1,\quad \deg A < c.
+\end{equation}
+Let $C(X) = \sum_{j=0}^{b-1} C_j X^j \in \Fq[X]$ be the inverse of $B(X)$ modulo $X^b$ (so $C_0 = 1$). Then $B(X)^q C(X)^q \equiv 1\pmod{X^N}$, so $P(X)C(X)^q \equiv P(0)A(X)\pmod{X^N}$. For $1\le i\le D$, we have $N-i \ge N-D = c > \deg A$, so $[X^{N-i}](P C^q) = 0$. Since $C_j^q = C_j$, this reads
+\[
+  \sum_{j=0}^{b-1} C_j [X^{q(b-j)-i}] P(X) = 0 \qquad (1\le i\le D),
+\]
+a non-trivial linear relation among columns $1,\dots,b$ of $H_D(P)$ (since $C_0=1$). Hence \eqref{eq:coset} implies $P\mid \Sbar(k_m)$.
+
+\emph{Step 3: Character-sum count.} Let $U$ be the group of elements of $\Fq[X]/(X^N)$ with constant term $1$, of order $q^{N-1}$. Its subgroup $U^q$ has order $q^{b-1}$, so $G = U/U^q$ has order $g = q^{hb}$. The $s = q^{c-1}$ choices of $A$ with $A(0)=1$ and $\deg A < c\le q$ represent distinct elements of $G$, as they already differ modulo $X^q$ where $U^q$ is trivial. For $a\in\Fqm$, put $F_m(a) = \prod_{j=0}^{m-1}(1-a^{q^j}X)\bmod X^N \in U$. If $a$ has minimal polynomial $P_a$ of degree $r\mid m$, then $F_m(a) = (P_a^*)^{m/r}\bmod X^N$ (including $a=0$ with $P_0=X$, $P_0^*=1$). If $a$ has exact degree $m$ and $P$ is the minimal polynomial of $a^{-1}$, then $F_m(a) = P(X)/P(0)$ in $U$, by factoring $P(X)$ over $\Fqm$ and dividing by its value at $0$.
+
+For every non-trivial character $\chi$ of $U$, grouping $a\in\Fqm$ by minimal polynomial (each degree-$r$ prime with $r\mid m$ accounts for $r=\Lambda(P_a^{m/r})$ elements) shows that $\sum_{a\in\Fqm}\chi(F_m(a)) = \sum_{\deg f=m}\Lambda(f)\chi(f^*)$, so Proposition~\ref{prop:hayes} (with $M=1$ and $\ell=N-1$) gives
+\[
+  \Bigl|\sum_{a\in\Fqm} \chi(F_m(a))\Bigr| \le (N-2)q^{m/2}.
+\]
+Let $1_S$ be the indicator of the $s$ allowed classes in $G$. By Parseval and Cauchy--Schwarz, $\sum_{\chi\ne 1} |\widehat{1_S}(\chi)| \le \sqrt{(g-1)\cdot s/g} < \sqrt{s}$. Lifting characters from $G$ to $U$, the number of $a\in\Fqm$ with $F_m(a)U^q\in S$ is strictly greater than $\frac{s}{g}q^m - (N-2)q^{m/2}\sqrt{s}$. The number of elements in proper subfields of $\Fqm$ is at most $\sum_{1\le j\le \lfloor m/2\rfloor} q^j < \frac{q}{q-1}q^{m/2} < 2q^{m/2}$. Dividing the main term by $q^{m/2}\sqrt{s}$ gives $q^E$ below. Since $(N-2)+2/\sqrt{s}\le N$, a degree-$m$ element $a$ whose inverse has minimal polynomial satisfying \eqref{eq:coset} exists whenever
+\begin{equation}\label{eq:E-crit}
+  q^E \ge N, \qquad E = \frac{m}{2} - hb + \frac{c-1}{2}.
+\end{equation}
+
+\emph{Step 4: Verification across all ranges.}
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case $q\le m < 2h$:} Here $D=1$ and we need $[X^h]P = 0$. Up to sign, this coefficient is $f(\alpha) = e_{m-h}(\alpha,\alpha^q,\dots,\alpha^{q^{m-1}})$. With respect to an $\Fq$-basis of $\Fqm\cong\Fq^m$, the conjugates are linear forms in the base-field coordinates, and Frobenius permutes them. So $f$ is a polynomial over $\Fq$ of degree at most $m-h$ with $f(0)=0$. If $f$ vanishes identically it has $q^m$ zeros. Otherwise, by Warning's second theorem \cite{Warning1935}, $f$ has at least $q^{m-(m-h)} = q^h$ zeros in $\Fqm$. Since $\lfloor m/2\rfloor \le h-1$, proper subfields contain at most $\sum_{j=1}^{h-1} q^j < q^h$ elements, so a zero of exact degree $m$ exists.
+  \item \emph{Case $m\ge 2h$, $q\ge 4$:} Write $m = qh(b-1)+v$ with $1\le v\le qh$ (matching $b = \lfloor D/q\rfloor+1$). Then $D = q(b-1)+\lfloor (v-1)/h\rfloor$, $c = q-\lfloor (v-1)/h\rfloor$, and
+  \[
+    2E = h(q-2)(b-1) + v - h - \lfloor (v-1)/h\rfloor.
+  \]
+  The function $v-\lfloor(v-1)/h\rfloor$ is nondecreasing. If $b=1$, then $v\ge 2h$ and $2E \ge h-1 \ge 2$, so $q^E \ge q = N$. If $b\ge 2$, using $v-\lfloor (v-1)/h\rfloor \ge 1$ gives $2E \ge (q-2)^2 + h(q-2)(b-2) \ge 2b$, so $q^E \ge q^b \ge qb = N$.
+  \item \emph{Case $q=3$, $m\ge 14$:} Here $h=2$ and $2E = 2b-3+\lfloor v/2\rfloor$. Either $b=3$ and $v\ge 2$ (so $3^E \ge 9 = N$), or $b\ge 4$ (where $3^{b-3/2} > 3b$ by induction from $b=4$).
+  \item \emph{Case $q=3$, $3\le m\le 13$:} Table~\ref{tab:11-witnesses} lists $11$ monic polynomials over $\mathbb{F}_3$ (coefficients from constant to leading; the case $m=3$ is also covered by the first case, and these $11$ polynomials are reused from the first $11$ rows of Table~\ref{tab:46-witnesses}). Each is irreducible and has a zero row in $H_d(P)$ (row $2$ when $m\equiv 2\pmod 3$, row $1$ otherwise), hence $\det H_d(P)=0$.
+\end{itemize}
+This proves Theorem~\ref{thm:h63}(a).
+
+\begin{table}[ht]
+\centering
+\caption{Explicit monic irreducibles over $\mathbb{F}_3$ for $3\le m\le 13$ (coefficients $c_0 c_1 \cdots c_m$).}\label{tab:11-witnesses}
+\small
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\toprule
+$m$ & $P(X)$ & $m$ & $P(X)$ & $m$ & $P(X)$ \\
+\midrule
+3 & \texttt{1201} & 7 & \texttt{22020011} & 11 & \texttt{200100200101} \\
+4 & \texttt{21001} & 8 & \texttt{201000001} & 12 & \texttt{1102200001201} \\
+5 & \texttt{102101} & 9 & \texttt{2100102101} & 13 & \texttt{12012021012011} \\
+6 & \texttt{2102101} & 10 & \texttt{11022001021} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Proof of Theorem~\ref{thm:h63}(b).} Let $q=p$ be an odd prime. Since $k_m$ has all digits $1$, $R(k_m) = 1$, and the leading term of $\Sbar(k_m)$ has coefficient $(-1)^d$ ($d = \lfloor m/(p-1)\rfloor$). For any prime $P$ of degree $s$, Theorem~\ref{thm:folding}(a) gives
+\[
+  \beta_s(k_m) = \sum_{a=0}^{m-1} p^a \left\lfloor \frac{m-1-a}{hs}\right\rfloor = \sum_{\substack{j\ge 1\\hjs < m}} \frac{p^{m-hjs}-1}{h},
+\]
+which equals the multiplicity of $P$ in $\prod_{i\ge 1,\, hi<m} [i]^{(p^{m-hi}-1)/h}$. Thus this bracket product divides $\Sbar(k_m)$, and a prime $P$ of degree $s$ divides the monic quotient $Q$ iff $v_P(\Sbar(k_m)) > \beta_s(k_m)$, iff $P\mid \Sbar(\kappa_s(k_m))$ with $0<\kappa_s(k_m)<p^s-1$, so $P$ is exceptional for $\kappa_s(k_m)$. Finally, no bracket $[i]$ with $hi < m$ has $m\mid i$ (as $h\ge 2$), so the degree-$m$ prime from (a) divides $Q$. \qed
+
+\begin{remark}[Non-prime $q$]\label{rem:nonprime-h63}
+Let $q$ be any prime power and let $k=\sum_{i\in I} q^i>0$ have all digits in $\{0,1\}$. The lower bound of Theorem~\ref{thm:folding}(a) then holds with $p$ replaced by $q$: for every prime $P$ of degree $s$,
+\[
+  v_P(\Sbar(k)) \ge \sum_{i\in I} q^i \left\lfloor \frac{\#\{j\in I : j>i,\ j\equiv i \pmod s\}}{q-1} \right\rfloor .
+\]
+Indeed, the proof of that bound in Section~\ref{sec:digits} uses only that $X_i=(\alpha+u)^{q^i}=\alpha^{q^i}+u^{q^i}$, that $v_P$ is the $u$-order (as $\Fq$ is perfect), and that every linear form $L_{y,a}$ satisfies $L_{y,a}^q=0$ modulo $(Y_0^q,\dots,Y_d^q)$, so that no form is used more than $q-1$ times; multinomial coefficients play no role in the inequality. For $q>2$ we have $R(k_m)=1$. The computation in the proof of Theorem~\ref{thm:h63}(b) shows that $\prod_{i\ge 1,\,(q-1)i<m}[i]^{(q^{m-(q-1)i}-1)/(q-1)}$ divides $\Sbar(k_m)$ for every prime power $q>2$. The characterization of strict inequality is \emph{not} claimed for non-prime $q$.
+
+For non-prime $q=p^e$ ($e\ge 2$), let $u=(p-1)p^{e-1}$ and $m=2u$. Then $q\le m < 2(q-1)$, so $d=1$ and the displayed bracket product is $[1]^{(q^{m-(q-1)}-1)/(q-1)}$. At any quadratic root $\alpha\in\mathbb{F}_{q^2}\setminus\Fq$, $g(X) = \pm ((X-\alpha)(X-\alpha^q))^u$ is a polynomial in $X^{p^{e-1}}$, so $[X^{q-1}]g(X)=0$ because $p\nmid (q-1)$. Thus every quadratic prime divides the quotient $Q$, although quadratic primes are never exceptional \cite[Proposition~5.5(6)]{BockleThakur2017}. (The example $q=4, m=4, k=85$, with $[2]\mid\Sbar(85)$, already appears in \cite[proof of Theorem~5.7, p.~983]{BockleThakur2017}.)
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:deletion}}
+
+We begin with the exact algebraic characterization of simultaneous divisibility.
+
+\begin{lemma}[Evaluation lemma]\label{lem:eval}
+Let $P\in\Fq[t]$ be monic irreducible of degree $m$ with root $\alpha\in\Fqm$, and let $I\subseteq\{0,\dots,m-1\}$ have size $w\ge 1$. Put $g_I(X) = \prod_{i\in I}(X-\alpha^{q^i})$, $h=q-1$, $D=\lfloor (w-1)/h\rfloor$, and $R_w = w+D-1$. Let $V_w \subseteq \Fqm[X]$ be the span of $\{X^a : 0\le a\le R_w,\, a\not\equiv -1\pmod q\}$. Then $\dim V_w = w$, and $P$ divides $\Sbar(k_I)$ if and only if some non-zero polynomial in $V_w$ vanishes at $\alpha^{q^i}$ for every $i\in I$.
+\end{lemma}
+
+\begin{proof}
+Writing $w = hD+v$ ($1\le v\le h$), we have $R_w = qD+v-1$, so the integers $a\in [0,R_w]$ with $a\equiv -1\pmod q$ are precisely $qj-1$ ($1\le j\le D$), leaving $(R_w+1)-D = w$ monomials in $V_w$. As in Step~1 of Section~\ref{sec:h63}, $k_I$ is optimum, $g$ specializes to $(-1)^wg_I$, and if $h\mid w$ the last column of $H_{w/h}(g_I)$ is a unit column; so Proposition~\ref{prop:det} shows $P\mid \Sbar(k_I) \iff \det H_D(g_I) = 0$. If $D=0$ ($w\le h$), then $\det H_0(g_I)=1\ne 0$ and no non-zero polynomial of degree $\le w-1$ vanishes at $w$ distinct points. For $D\ge 1$, a non-zero left null vector over $\Fqm$ $(c_0,\dots,c_{D-1})$ of $H_D(g_I)$ corresponds to $C(X) = \sum_{i=1}^D c_{i-1} X^{i-1}$ of degree $<D$ such that $[X^{qj-1}](Cg_I) = 0$ for $1\le j\le D$, i.e.\ $Cg_I \in V_w\setminus\{0\}$ vanishes on $\{\alpha^{q^i}: i\in I\}$. Conversely, any non-zero $F\in V_w$ vanishing on those $w$ distinct points is $Cg_I$ with $\deg C \le R_w - w = D-1$, giving a left null vector of $H_D(g_I)$.
+\end{proof}
+
+\begin{lemma}[Rank criterion]\label{lem:rank}
+For $1\le w\le m$, $P$ divides $\Sbar(k_I)$ for every $I\subseteq\{0,\dots,m-1\}$ of size $w$ if and only if $V_w\cap \Fq[X]$ contains a non-zero multiple of $P$. Moreover, this property passes from $w$ to every larger $w'\le m$.
+\end{lemma}
+
+\begin{proof}
+Evaluating the $w$ basis monomials of $V_w$ at all $m$ conjugates $\alpha,\alpha^q,\dots,\alpha^{q^{m-1}}$ produces a $w\times m$ matrix $M$. By Lemma~\ref{lem:eval}, every $w$-subset $I$ works iff every $w\times w$ minor of $M$ vanishes, iff $\rank(M)<w$, iff some non-zero $F\in V_w$ vanishes at all $m$ conjugates, iff $P\mid F$. The polynomials $F\in V_w$ divisible by $P$ form the kernel of the reduction map $V_w\to\Fqm[X]/(P)$, which is the base change to $\Fqm$ of the $\Fq$-linear map $V_w\cap\Fq[X]\to\Fq[X]/(P)$ (both $P$ and the monomial basis of $V_w$ are defined over $\Fq$). A linear map and its base change have kernels of the same dimension over their respective fields, so $F$ may be taken in $\Fq[X]$. Finally, $R_w=w+\lfloor (w-1)/h\rfloor-1$ increases with $w$, so $V_w\subseteq V_{w'}$ for $w\le w'\le m$. The same non-zero multiple of $P$ then lies in $V_{w'}$, which proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deletion}(b)]
+Write $m = qb + c$ with $0\le c < q$ and set $w_0 = m-b = hb+c$. If $c=0$, then $D(w_0)=b-1$ and $R_{w_0} = m-2$; if $1\le c<q$, then $D(w_0)=b$ and $R_{w_0} = m-1$. In either case, all $w_0$ basis exponents $0\le a_1 < \dots < a_{w_0} \le R_{w_0}$ are strictly less than $m$. For the consecutive subset $I_0 = \{0,\dots,w_0-1\}$, the $w_0\times w_0$ minor of $M$ is the Moore determinant $\det\bigl((\alpha^{a_r})^{q^j}\bigr)_{1\le r\le w_0,\, 0\le j<w_0}$. Because $\{1,\alpha,\dots,\alpha^{m-1}\}$ is an $\Fq$-basis of $\Fqm$, the elements $\alpha^{a_1},\dots,\alpha^{a_{w_0}}$ are $\Fq$-linearly independent, so their Moore determinant is non-zero. (A dependence among its columns would give a non-zero $\sum_{0\le j<w_0}d_jX^{q^j}$ of degree at most $q^{w_0-1}$ vanishing on the $q^{w_0}$ elements of their $\Fq$-span.) By Lemma~\ref{lem:eval}, $P\nmid \Sbar(k_{I_0})$.
+\end{proof}
+
+To prove Theorem~\ref{thm:deletion}(a), put $w = m-b+1$. If $0\le c\le q-2$, then $D(w)=b$ and $R_w = m$, so $P\in V_w$ iff $[X^{qj-1}]P = 0$ for all $j\ge 1$. If $c=q-1$, then $D(w)=b+1$ and $R_w = m+1$, so $XP\in V_w$ iff $[X^{qj-2}]P = 0$ for all $j\ge 1$. In the latter case we only need one suitable multiple of $P$ in $V_w$, so $XP$ suffices. By Lemma~\ref{lem:rank}, Theorem~\ref{thm:deletion}(a) therefore follows from the next proposition.
+
+\begin{proposition}[Zero-coefficient primes in arithmetic progressions]\label{prop:zero-primes}
+Let $q>2$ be a prime power, $m\ge q$, and set $i=2$ if $m\equiv -1\pmod q$ and $i=1$ otherwise. Then there exists a monic irreducible polynomial $P\in\Fq[X]$ of degree $m$ such that $[X^{qj-i}]P = 0$ for every $j\ge 1$.
+\end{proposition}
+
+\begin{proof}
+Write $m+i = qr + s$ with $1\le s < q$; then $r = \lfloor (m+1)/q\rfloor \ge 1$ is the number of prescribed zero coefficients, all strictly between $0$ and $m$ (note $i=2 \implies s=1$). Write $r = 2b' + \varepsilon$ with $\varepsilon\in\{0,1\}$, and set $n = b'+\varepsilon$, $C_* = qb' + \varepsilon s$, and $A = m - C_* - r$. One checks $A = (q-2)n + s - i$ for $\varepsilon=0$ and $A = (q-2)n + 1 - i$ for $\varepsilon=1$, so $A\ge (q-2)n-1\ge0$. In particular $C_*\le m-r<m$.
+
+Let $\mathcal{N}$ be the number of desired primes of degree $m$, and $\pi_q(m)$ the total number of monic primes of degree $m$. Fix a non-trivial additive character $\psi$ of $\Fq$ and set $e(z) = \psi([X^{-1}]z)$ for $z\in\Fq((X^{-1}))$. For $\beta = \sum_{j=1}^r b_j X^{-j}$ ($b_j\in\Fq$), we have $[X^{-1}](X^{i-1}\beta^q P) = \sum_{j=1}^r b_j [X^{qj-i}]P$, so by orthogonality
+\begin{equation}\label{eq:orth}
+  q^r \mathcal{N} - \pi_q(m) = \sum_{\beta\ne 0} \sum_{\substack{P\text{ monic irred.}\\\deg P = m}} e(X^{i-1}\beta^q P).
+\end{equation}
+
+\emph{Rational approximation partition.} Each $\beta$ agrees through $X^{-(b'+t)}$ with a unique reduced proper fraction $a/g$ with $g\in\Fq[X]$ monic of degree $t\le b'$ (including $0/1$). Indeed, solving $[X^{-1}](g\beta) = \dots = [X^{-b'}](g\beta)=0$ for a non-zero $g$ of degree $\le b'$ ($b'$ equations in $b'+1$ unknowns), taking $a$ to be the polynomial part of $g\beta$, and reducing to lowest terms with monic denominator gives existence (before reduction the error has degree at most $-b'-1-\deg g$, and reduction only weakens the required precision); uniqueness holds because two distinct fractions $a/g, a'/g'$ with $\deg g, \deg g'\le b'$ satisfy $\deg(a/g - a'/g') \ge -t-t' > -b'-1-\min(t,t')$.
+
+Thus each $\beta$ corresponds uniquely to a triple $(g, a, \delta)$ other than $(1,0,0)$. Here $g$ is monic of degree $t\le b'$, $a\in (\Fq[X]/g)^\times$ (or $a=0$ if $g=1$), and $\delta = \sum_{j=b'+t+1}^r c_j X^{-j}$ is one of $q^{n-t}$ tails. Take the unique representative of $a$ of degree $<t$ for $t>0$. Conversely, truncate $a/g+\delta$ through $X^{-r}$ to get $\beta$. As $b'+t\le r$, this preserves the required precision and recovers the same fraction by uniqueness. Subtracting the expansion of $a/g$ through $X^{-r}$ then recovers the same tail. When $b'=0$ the only denominator is $1$ and the tail is the whole frequency.
+
+Since any series $\eta = O(X^{-(r+1)})$ satisfies $\deg(X^{i-1}\eta^q f) \le m+i-1-q(r+1) = s-q-1\le -2$ for $\deg f = m$, truncating $a/g+\delta$ at $X^{-r}$ does not change the phase:
+\[
+  e(X^{i-1}\beta^q f) = e(X^{i-1}a^q f/g^q)\, e(X^{i-1}\delta^q f).
+\]
+
+\emph{Grouping by denominator $g$.} Fix monic $g$ of degree $t\le b'$. Set $\ell = \max(0, q(n-t-1)+s)$ and $C = qt + \ell$. Then $C\le C_* < m$ (for $n>t$ the first tail index is $b'+t+1$, and $m-(q(b'+t+1)-i)=q(n-t-1)+s$; if $n>t$, $C = q(n-1)+s\le C_*$; if $n=t$, then $\varepsilon=0$, $\ell=0$, and $C=qb'=C_*$). The first factor depends only on $f\bmod g^q$, and the second only on the top $\ell$ coefficients of $f$ below $X^m$. Let $F_g$ be the sum of all phases in the group of $g$ (omitting $\beta=0$), viewed as a function of the pair $(f\bmod g^q,\ f^*\bmod u^{\ell+1})$ on all of $(\Fq[X]/g^q)\times(1+u\Fq[u]/(u^{\ell+1}))$. Let $G = (\Fq[X]/g^q)^\times \times (1+u\Fq[u]/(u^{\ell+1}))$, write $F_g$ also for the restriction to $G$, and put $\varphi(g)=|(\Fq[X]/g)^\times|$, with $\varphi(1)=1$. Every prime $P$ of degree $m$ maps to $G$ since $qt\le C_* < m$.
+
+\emph{1. Zero average.} For each term with $\delta\ne 0$, the phase $e(X^{i-1}\delta^q f)$ averages to $0$ over $G$. Indeed, its argument under $\psi$ is a non-zero linear form in the $\ell$ leading coefficients, since distinct tail indices select distinct coefficients. This form is onto $\Fq$, including when $q$ is a proper prime power.
+
+For $\delta=0$ we have $g\ne 1$. In the reduced fraction $X^{i-1}a^q/g^q = u_0/g_0$, every prime $V\mid g_0$ has $v_V(g_0)\ge q-1\ge 2$ (at $V=X$ with $X\mid g$ and $i=2$ the valuation is $qv_X(g)-1$). Here $g_0=g^q/\gcd(g^q,X^{i-1})$ since $\gcd(a,g)=1$. In particular $g_0\ne1$ and $g_0/V$ is divisible by every prime of $g$ for any $V\mid g_0$. Fix such a prime $V$ and the representative $z$ of degree $<\deg V$ of each residue class modulo $V$. We have $\deg((g_0/V)z)<\deg g_0\le qt<m-\ell$. So each translation $f\mapsto f+(g_0/V)z$ permutes the units modulo $g^q$, fixes the top $\ell$ coefficients of $f$, and multiplies the phase by $e(u_0z/V)$. The sum of $e(u_0z/V)$ over $z$ vanishes, since $z\mapsto[X^{-1}](u_0z/V)$ is a surjective linear functional on $\Fq[X]/V$. Indeed, multiplication by $u_0$ permutes the residues modulo $V$, and $[X^{-1}](z/V)$ is the coefficient of $X^{\deg V-1}$ in $z$. Hence $\widehat{F_g}(1)=0$.
+
+\emph{2. Symmetry.} The map $c\mapsto (c^q\bmod g^q,\, 1)$ embeds $(\Fq[X]/g)^\times$ as a subgroup $H_g\le G$ of order $\varphi(g)$ (as $g^q\mid (c-1)^q \iff g\mid (c-1)$). This divisibility test holds prime by prime, with arbitrary multiplicities in $g$. Acting by $(c^q,1)$ permutes the summands by $a\mapsto ac\bmod g$ (adding a multiple of $g$ changes $a^q/g^q$ by a polynomial, which contributes $0$ to $[X^{-1}]$) and fixes $\delta$. Thus $F_g$ is $H_g$-invariant, so at most $|G|/\varphi(g)$ Fourier coefficients $\widehat{F_g}(\chi)$ are non-zero, since each such $\chi$ factors through $G/H_g$.
+
+\emph{3. Mean square and character-sum bound.} On all $q^m$ monic polynomials $f$ of degree $m$, the phases for distinct frequencies $\beta$ are orthonormal by the independence of the coefficients at $qj-i$, so $q^{-m}\sum_f |F_g(f)|^2 \le \varphi(g)q^{n-t}$. Since $C = qt+\ell < m$, the pair $(f\bmod g^q,\, f^*\bmod u^{\ell+1})$ is uniformly distributed over $(\Fq[X]/g^q)\times (1+u\Fq[u]/(u^{\ell+1}))$ (size $q^C$). Each pair has $q^{m-C}$ preimages, as in the degree bound after Proposition~\ref{prop:hayes} with $M=g^q$. Restricting to the unit classes $G$ gives
+\[
+  \frac{1}{|G|}\sum_{x\in G} |F_g(x)|^2 \le \frac{q^C}{|G|}\varphi(g)q^{n-t}.
+\]
+By Parseval and Cauchy--Schwarz over the at most $|G|/\varphi(g)$ non-zero Fourier coefficients,
+\[
+  \sum_{\chi\ne 1} |\widehat{F_g}(\chi)| \le \sqrt{\frac{|G|}{\varphi(g)}\cdot \frac{q^C}{|G|}\varphi(g)q^{n-t}} = q^{(C+n-t)/2}.
+\]
+For a fixed denominator, Proposition~\ref{prop:hayes}(b) gives an error at most $(C+1)q^{(m+C+n-t)/2}/m$. Including all $q^t$ monic denominators of degree $t$, the contribution to the left side below is at most
+\[
+ (C+1)q^{(C+n+t-m)/2}
+ \le (C_*+1)q^{-(A+b'-t)/2}.
+\]
+Here we used $n+b'=r$ and $C\le C_*$. Sum over $0\le t\le b'$ and put $j=b'-t$ to obtain
+\begin{equation}\label{eq:grouped-bound}
+  \frac{m\,|q^r\mathcal{N}-\pi_q(m)|}{q^m} \le (C_*+1) q^{-A/2} \sum_{j=0}^{b'} q^{-j/2}.
+\end{equation}
+
+\emph{4. All $(q,m)$.} For $m\ge 5$, $m\pi_q(m) \ge q^m - \sum_{j=1}^{\lfloor m/2\rfloor} q^j > 0.9 q^m$, since the removed fraction is less than $\frac q{q-1}q^{-\lceil m/2\rceil}\le 1/18$. Using $C_*\le qn$ and $A\ge(q-2)n-1$ and extending the geometric sum to infinity bounds the right-hand side of \eqref{eq:grouped-bound} by $U(q,n) = (qn+1)q^{(1-(q-2)n)/2}/(1-q^{-1/2})$. One checks that $U(q,n)$ is strictly decreasing in $n\ge 1$ for $q\ge 4$ and in $n\ge 2$ for $q=3$, and strictly decreasing in $q\ge 4$ for fixed $n\ge 1$. Indeed,
+\[
+  \frac{U(q,n+1)}{U(q,n)}=\Bigl(1+\frac{q}{qn+1}\Bigr)q^{-(q-2)/2},
+\]
+which is less than $1$ for $q\ge4$ and $n\ge1$, and for $q=3$ and $n\ge2$. The logarithmic derivative of $U(q,n)$ in $q$ is $\frac{n}{qn+1}+\frac{1-(q-2)n}{2q}-\frac n2\log q-\frac{q^{-3/2}}{2(1-q^{-1/2})}$; for $q\ge4$ and $n\ge1$ the first two terms sum to less than $\frac1q-\frac1{2q}\le\frac18<\frac12\log 4$, so it is negative. Moreover:
+\begin{itemize}[leftmargin=1.5em]
+  \item $q\ge 7$, $n\ge 1$: $U(7,1) < 0.27 < 0.9$, covering all $m\ge q$ with no exceptions.
+  \item $q=5$, $n\ge 2$ ($m\ge 14$): $U(5,2) < 0.36 < 0.9$.
+  \item $q=4$, $n\ge 3$ ($m\ge 19$): $U(4,3) = 13/16 < 0.9$.
+  \item $q=3$, $n\ge 9$ ($m\ge 50$): $U(3,9) < 0.82 < 0.9$.
+\end{itemize}
+It remains to test the $71$ pairs $3\le m\le49$ at $q=3$, $4\le m\le18$ at $q=4$ and $5\le m\le13$ at $q=5$. Compute $D_m=m\pi_q(m)=q^m-\sum_{d\mid m,\,d<m}D_d$, and write $(C_*+1)\sum_{j=0}^{b'}q^{(2m-A-j)/2}-D_m=x+y\sqrt q$, where $x$ collects $-D_m$ and the terms with $2m-A-j$ even, and $y\sqrt q$ the terms with $2m-A-j$ odd; thus $x\in\mathbb{Z}$ and $y\in\mathbb{Z}_{\ge0}$. The estimate is inconclusive exactly when $x\ge0$, or $x<0$ and $qy^2\ge x^2$. This leaves exactly $46$ pairs: $m=3,\dots,36,38,40,41,42,44,47$ for $q=3$, $m\in\{6,7,8,11,15\}$ for $q=4$, and $(q,m)=(5,9)$. Explicit monic irreducible polynomials satisfying the zero-coefficient condition for all $46$ pairs are listed in Table~\ref{tab:46-witnesses} of Appendix~\ref{app:witnesses}; checking each row is a finite computation described there.
+\end{proof}
+
+\begin{remark}[Explicit algebraic families]\label{rem:explicit-families}
+Let $q>2$, let $A(Y) = \sum_{i=0}^j a_i Y^i$ be a monic primitive polynomial of degree $j\ge 2$ over $\Fq$, and let $r$ be a positive divisor of $q-1$. Put $P(X) = \sum_{i=0}^j a_i X^{(q^i-1)/r}$ and $m = (q^j-1)/r$. Then $P$ is monic of degree $m$ and irreducible over $\Fq$. Indeed, if $z^r$ is a root, then $z\ne0$ since $a_0\ne0$. With $\sigma(z)=z^q$, $A(\sigma)z=zP(z^r)=0$, so the annihilator ideal of $z$ in $\Fq[Y]$ (acting by $Y=\sigma$) is the maximal ideal $(A)$. Now $\sigma^s$ fixes $z^r$ exactly when $\sigma^s(z)=\lambda z$ with $\lambda\in\mu_r\subseteq\Fq^\times$, that is, when $Y^s\bmod A$ lies in $\mu_r$. The class of $Y$ has order $q^j-1$, so the least such $s$ is $m=\deg P$, and $P$ is irreducible. Every positive exponent $(q^i-1)/r=\frac{q-1}{r}(1+q+\dots+q^{i-1})$ is congruent to $(q-1)/r$ modulo $q$. If $r>1$, then $m\bmod q=(q-1)/r\le q-2$ and no exponent is congruent to $q-1$. If $r=1$, then $m\equiv-1\pmod q$ and no exponent is congruent to $q-2$, since $q>2$. Also $m\ge q+1$. So, by the criterion stated before Proposition~\ref{prop:zero-primes} (with $X=t$), each such $P$ is $(\lfloor m/q\rfloor-1)$-resilient. This produces infinite explicit families of maximally resilient primes without any analytic input. (For the classical theory of linearized $q$-associates behind this construction, see \cite[Ch.~3, \S4]{LidlNiederreiter1997}.)
+\end{remark}
+
+\begin{example}\label{ex:twelve}
+At $q=3, m=12$ ($b=4$), $P(X) = X^{12}+X^4+X+1$ is irreducible over $\mathbb{F}_3$ with zero coefficients at $X^2, X^5, X^8, X^{11}$. Since $P\in V_9$, Lemma~\ref{lem:rank} with $w=9$ shows that $P$ divides $\Sbar(k_I)$ for all $1+12+66+220 = 299$ subsets $I\subseteq\{0,\dots,11\}$ with at most $3$ deletions; direct computation confirms it divides $\Sbar(k_I)$ for none of the $495$ subsets with $4$ deletions.
+\end{example}
+
+\subsection{Geometric consequences}\label{sec:geom}
+
+\begin{remark}[Cartier--Manin interpretation of $H_D(P)$]\label{rem:cartier}
+Let $q=p$ be an odd prime, and let $P\in\Fp[X]$ be monic and squarefree of degree $m\ge p$. Let $\mathcal{X}_P$ be the smooth projective curve $y^{p-1}=P(X)$, and put $D=\lfloor (m-1)/(p-1)\rfloor$. Then $\omega_i=X^{i-1}\,dX/y$ ($1\le i\le D$) form a basis of the subspace of $H^0(\mathcal{X}_P,\Omega^1)$ on which $y\mapsto\zeta y$ ($\zeta\in\Fp^\times$) acts by $\zeta^{-1}$, and the Cartier operator $\mathcal{C}$ satisfies
+\[
+  \mathcal{C}(\omega_i)=\sum_{l=1}^{D}[X^{pl-i}]P\cdot\omega_l .
+\]
+So $H_D(P)$ is, up to transpose, the Cartier--Manin matrix of this subspace (see also \cite{Elkin2011} for the Cartier operator on cyclic covers of $\mathbb{P}^1$), and $\det H_D(P)=0$ if and only if $\mathcal{C}$ is not bijective on it. For $p=3$ this subspace is all of $H^0(\mathcal{X}_P,\Omega^1)$, and $H_D(P)$ is the transpose of the classical Cartier--Manin matrix of the hyperelliptic curve $y^2=P(X)$, whose genus is $D$ \cite{Yui1978}. If $P$ is irreducible, the Carlitz subcover of degree $p-1$ is $y^{p-1}=(-1)^mP$, a twist of $\mathcal{X}_P$ with the same geometric Cartier rank. Indeed, the non-zero $P$-torsion points $\lambda$ of the Carlitz module are the roots of $C_P(Z)/Z$, which is monic with constant term $P$; as $p^m-1$ is even, their product is $P$. Grouping them into the $(p^m-1)/(p-1)\equiv m\pmod 2$ lines $\Fp^\times\lambda$, each with product $-\lambda^{p-1}$, shows that $(-1)^mP$ is a $(p-1)$-th power in the $P$-th Carlitz cyclotomic field. Since $P$ is prime, this Kummer extension has degree $p-1$, and it is the unique subextension of that degree of this cyclic extension.
+\end{remark}
+
+\begin{proof}
+Since $P$ is squarefree and $p\nmid p-1$, the affine curve is smooth. Put $n=p-1$ and $\delta=\gcd(m,n)$. At a root of $P$, $X-\alpha$ has order $n$, $y$ has order $1$ and $dX$ has order $n-1$. Above infinity there are $\delta$ geometric points, at which $X$ has order $-n/\delta$ and $y$ has order $-m/\delta$, so $X^{i-1}dX/y$ has order $(m-in)/\delta-1$ there. Hence a differential $g(X)\,dX/y$ with $g\in\Fp(X)$ is holomorphic exactly when $g$ is a polynomial of degree at most $(m-\delta)/n-1$. Writing $m=na+r_0$ with $0\le r_0<n$, we get $\lfloor (m-\delta)/n\rfloor=a-1=D$ if $r_0=0$, and $\lfloor (m-\delta)/n\rfloor=a=D$ if $r_0>0$ (as then $\delta\le r_0$). The automorphism $y\mapsto\zeta y$ multiplies each $\omega_i$ by $\zeta^{-1}$. Conversely, a differential in this eigenspace is $g\,dX/y$ with $g$ invariant under $y\mapsto\zeta y$, so $g\in\Fp(X)$, the fixed field of this group of order $p-1$.
+
+For the Cartier operator, write $1/y=y^{-p}\,y^{p-1}=y^{-p}P(X)$. Since $\mathcal{C}(h^p\omega)=h\,\mathcal{C}(\omega)$, we get $\mathcal{C}(\omega_i)=y^{-1}\,\mathcal{C}(X^{i-1}P(X)\,dX)$. Also $\mathcal{C}(X^e\,dX)=X^{(e+1)/p-1}dX$ if $p\mid e+1$ and $0$ otherwise, and the coefficients of $P$ lie in $\Fp$. This gives the formula, with $l\ge1$ and $pl-i\le m$. Terms with $l\ge D+1$ do not occur, since $(p-1)(D+1)\ge m$ gives $p(D+1)-m\ge D+1>i$. Since the matrix has entries in $\Fp$, the $p^{-1}$-linear map $\mathcal{C}$ is bijective on the subspace if and only if $\det H_D(P)\ne0$. For $p=3$, every holomorphic differential is anti-invariant under $y\mapsto -y$.
+\end{proof}
+
+\begin{corollary}[Non-ordinary Jacobians]\label{cor:nonordinary}
+Let $q=p$ be an odd prime and $m\ge p$, and let $\wp\in\Fp[t]$ be a monic irreducible polynomial of degree $m$ dividing $\Sbar(k_m)$; such $\wp$ exists by Theorem~\ref{thm:h63}(a). Let $J_\wp$ be the Jacobian of the $\wp$-th Carlitz cyclotomic cover, with the notation of \cite[\S3]{BockleThakur2017} and the component indexing of Lemma~3.2(2) there. Let $\varepsilon=1$ if $(p-1)\mid m$ and $\varepsilon=0$ otherwise.
+\begin{enumerate}[label=(\alph*)]
+  \item The Dieudonn\'e module $M_{\wp,\pm k_m}=T_p(J_\wp)_{k_m}\oplus T_p(J_\wp)_{p^m-1-k_m}$ is non-ordinary (using the formal direct sum of two copies when $p=3$), and the slope-zero multiplicity of $T_p(J_\wp)_{k_m}$ is less than $\lfloor m/(p-1)\rfloor-\varepsilon$. Hence $J_\wp$ is non-ordinary.
+  \item The isogeny factor $J_{\wp,p-1}$ of $J_\wp$ is non-zero and non-ordinary.
+  \item If $p=3$, then the hyperelliptic curve $y^2=\wp(t)$, of genus $\lfloor (m-1)/2\rfloor$, is non-ordinary. In particular, for every $m\ge 3$ there is a monic irreducible $\wp\in\mathbb{F}_3[t]$ of degree $m$ such that $y^2=\wp(t)$ is non-ordinary.
+  \item If moreover $\wp$ is $(\lfloor m/p\rfloor-1)$-resilient, as Theorem~\ref{thm:deletion}(a) allows, let $g(X_\wp)$ be the genus of $X_\wp$ and $\lambda_{K_\wp}$ its $p$-rank \cite[\S3]{BockleThakur2017}. Then
+  \[
+    g(X_\wp)-\lambda_{K_\wp}\ \ge\ \sum_{j=0}^{\lfloor m/p\rfloor-1}\binom{m}{j}.
+  \]
+  The index pairs $\{k_I,\,p^m-1-k_I\}$ for the subsets $I$ with $|I|\ge m-\lfloor m/p\rfloor+1$ are pairwise distinct, and each module $M_{\wp,\pm k_I}$ is non-ordinary.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Since $p>2$, we have $0<k_m<p^m-1=\#G_\wp$, so $\wp$ is exceptional for $k_m$. Every $k$ is optimum for prime $q$, so $\deg_X\zeta(-k_m,X)=L(k_m)=\lfloor m/(p-1)\rfloor$ with leading coefficient $\Sbar(k_m)$ \cite[(2.1)]{BockleThakur2017}. As $\wp\mid\Sbar(k_m)$, the degree of $\zeta(-k_m,X)\bmod\wp$ is less than $\lfloor m/(p-1)\rfloor$. Since $k_m\equiv m\pmod{p-1}$, \cite[Lemma~3.2(2)]{BockleThakur2017} shows that the slope-zero multiplicity of $T_p(J_\wp)_{k_m}$ is this degree minus $\varepsilon$, which gives the bound. The last inequality in the chain of the proof of \cite[Proposition~3.4]{BockleThakur2017}, the drop from $\deg\zeta(-k_m,X)$ to the degree of its reduction modulo $\wp$ \cite[Lemma~3.2(2)]{BockleThakur2017}, is therefore strict, so $M_{\wp,\pm k_m}$ is not ordinary. It is non-zero, since $\dim T_p(J_\wp)_{k_m}=m-1-\varepsilon\ge1$ \cite[Lemma~3.2(1)]{BockleThakur2017}. By \cite[Proposition~3.1]{BockleThakur2017}, $J_\wp$ is non-ordinary.
+
+(b) Put $d=p-1$, so $\#G_\wp=d\,k_m$. By \cite[p.~971 and p.~985]{BockleThakur2017}, up to isogeny, $T_p(J_{\wp,d})$ is the direct sum of the components $T_p(J_\wp)_k$ over $k\in\mathcal{K}=\{k'k_m : 0<k'<d,\ \gcd(k',d)=1\}$. This set contains $k_m$ and is stable under $k\mapsto\#G_\wp-k$ (for $p=3$, $k_m$ is paired with itself and is counted once in this isogeny factor). For $k\in\mathcal{K}$ let $\varepsilon_k=1$ if $(p-1)\mid k$ and $\varepsilon_k=0$ otherwise; then $\varepsilon_k=\varepsilon_{\#G_\wp-k}$. By Lemma~3.2(2) and (2.1) of \cite{BockleThakur2017}, the slope-zero multiplicity of $T_p(J_\wp)_k$ is at most $\lfloor\ell(k)/(p-1)\rfloor-\varepsilon_k$. By Lemma~3.2(1) and (3.2) there,
+\[
+  \Bigl\lfloor\frac{\ell(k)}{p-1}\Bigr\rfloor+\Bigl\lfloor\frac{\ell(\#G_\wp-k)}{p-1}\Bigr\rfloor-2\varepsilon_k=m-1-\varepsilon_k=\dim T_p(J_\wp)_k .
+\]
+Summing over $\mathcal{K}$, the bounds add up to half of $\dim T_p(J_{\wp,d})$. The bound for $k=k_m$ is strict by (a), so the slope-zero multiplicity of $T_p(J_{\wp,d})$ is less than half its dimension. The module is non-zero since it contains $T_p(J_\wp)_{k_m}$. Hence $J_{\wp,p-1}$ is non-ordinary. This is the converse direction of the argument for \cite[Corollary~5.13]{BockleThakur2017}.
+
+(c) Let $p=3$ and $D=\lfloor (m-1)/2\rfloor$. By Step~1 of Section~\ref{sec:h63}, $\wp\mid\Sbar(k_m)$ if and only if $\det H_D(\wp)=0$. By Remark~\ref{rem:cartier}, this holds if and only if the Cartier operator on $H^0(\Omega^1)$ of the genus-$D$ curve $y^2=\wp(t)$ is not bijective, which by the Cartier criterion for ordinariness is equivalent to non-ordinariness of this curve. Theorem~\ref{thm:h63}(a) supplies such $\wp$ in every degree $m\ge3$.
+
+(d) Put $b=\lfloor m/p\rfloor$, so $\#G_\wp=p^m-1$, and define $\varepsilon_k$ as in (b) for $0<k<\#G_\wp$. Then $\varepsilon_k=\varepsilon_{\#G_\wp-k}$, since $(p-1)\mid\#G_\wp$. By \cite[p.~968]{BockleThakur2017}, $L_{K_\wp}(u)$ is the product of the $\Phi_\chi(u)$ over the non-trivial characters $\chi$ of $G_\wp$, and $\lambda_{K_\wp}$ is the degree of $L_{K_\wp}(u)\bmod p$. The degree of $L_{K_\wp}(u)$ is $2g(X_\wp)$. So Lemma~3.2(1) and (3.2) of \cite{BockleThakur2017} give
+\[
+  2g(X_\wp)=\sum_{k=1}^{\#G_\wp-1}(m-1-\varepsilon_k)=\sum_{k=1}^{\#G_\wp-1}\Bigl(\Bigl\lfloor\frac{\ell(k)}{p-1}\Bigr\rfloor+\Bigl\lfloor\frac{\ell(\#G_\wp-k)}{p-1}\Bigr\rfloor-2\varepsilon_k\Bigr).
+\]
+The substitution $k\mapsto \#G_\wp-k$ shows that $g(X_\wp)=\sum_{k=1}^{\#G_\wp-1}\bigl(\lfloor\ell(k)/(p-1)\rfloor-\varepsilon_k\bigr)$.
+
+For the $p$-rank we reduce the product in \cite[p.~968]{BockleThakur2017} directly. Fix a prime of $\overline{\mathbb Q}$ above $p$ and an embedding of $\Fp[t]/(\wp)$ into its residue field. Since $p\nmid\#G_\wp$, reduction maps the $\#G_\wp$-th roots of unity bijectively onto those of the residue field. So we may label the non-trivial characters $\chi$ of $G_\wp$ by $0<k<\#G_\wp$, with $\chi(\alpha_\wp(a))$ reducing to $a^k\bmod\wp$ for $a$ prime to $\wp$. The opposite convention replaces $k$ by $\#G_\wp-k$, and the sums below do not change. With this labelling, the reduction of $L_\chi(u)=\sum_{d<m}s_d(\chi)u^d$ is $\zeta(-k,u)\bmod\wp$, since $\deg_X\zeta(-k,X)<m$ for $0<k<\#G_\wp$. The factor $1-u$ is removed from $L_\chi$ exactly when $\chi$ is trivial on $\alpha_\wp(\Fp^\times)$, that is, when $\varepsilon_k=1$. As $1-u$ has unit leading coefficient, $\Phi_\chi(u)$ has algebraic integer coefficients, like $L_\chi(u)$. Every reduced factor has constant term $1$, so the degrees of the reductions add. As $\lambda_{K_\wp}$ is the degree of $L_{K_\wp}(u)\bmod p$ \cite[p.~968]{BockleThakur2017}, we get
+\[
+  \lambda_{K_\wp}=\sum_{k=1}^{\#G_\wp-1}\bigl(\deg_X(\zeta(-k,X)\bmod\wp)-\varepsilon_k\bigr).
+\]
+The summands agree with the first expression, via $\deg_X(\zeta(-k,X)\bmod\wp)$, in \cite[Lemma~3.2(2)]{BockleThakur2017}. The lemma's second expression uses $\chi_\wp^{-k}$ as in \cite[(3.1)]{BockleThakur2017}, while the definition of $\chi_\wp$ there gives $\chi_\wp^{k}$. This only swaps $k$ and $\#G_\wp-k$, so the sum is unchanged. Hence
+\[
+  g(X_\wp)-\lambda_{K_\wp}=\sum_{k=1}^{\#G_\wp-1}\Bigl(\Bigl\lfloor\frac{\ell(k)}{p-1}\Bigr\rfloor-\deg_X\bigl(\zeta(-k,X)\bmod\wp\bigr)\Bigr).
+\]
+For prime $q$, \cite[(2.1)]{BockleThakur2017} gives $\deg_X\zeta(-k,X)=\lfloor\ell(k)/(p-1)\rfloor$, with leading coefficient $\Sbar(k)$. So every summand is non-negative, and it is at least $1$ when $\wp\mid\Sbar(k)$.
+
+Now let $I\subseteq\{0,\dots,m-1\}$ with $|I|\ge m-b+1$. There are $\sum_{j=0}^{b-1}\binom{m}{j}$ such subsets, and each is non-empty, since $b<m$. Distinct subsets give distinct integers $k_I$, because the base-$p$ digits of $k_I$ are the indicator of $I$. Also $1\le k_I\le k_m<\#G_\wp$, and $\wp\mid\Sbar(k_I)$ by resilience. These summands give the bound. The prime $\wp$ is exceptional for each $k_I$, so $M_{\wp,\pm k_I}$ is non-ordinary by \cite[Proposition~3.4]{BockleThakur2017}. The base-$p$ digits of $\#G_\wp-k_I$ lie in $\{p-2,p-1\}$. If $\#G_\wp-k_I=k_J$, these digits also lie in $\{0,1\}$, so $p=3$ and every digit equals $1$; then $I=J=\{0,\dots,m-1\}$. Hence the pairs $\{k_I,\#G_\wp-k_I\}$ are pairwise distinct.
+\end{proof}
+
+\begin{remark}[More indices]\label{rem:more-indices}
+Under the hypothesis of Corollary~\ref{cor:nonordinary}(d), its proof gives the stronger bound
+\[
+  g(X_\wp)-\lambda_{K_\wp}\ \ge\ \sum_{j=0}^{b-1}2^j\binom{m}{j},\qquad b=\lfloor m/p\rfloor.
+\]
+Let $I$ be as in that proof, with $j=m-|I|$ omitted positions. Keep the digit $1$ on $I$, and give each omitted position the digit $0$ or $p-1$ independently. Adding the digits $p-1$ one at a time, Proposition~\ref{prop:full-digit} shows that $\wp$ divides the leading sum of each new index. Each new index lies strictly between $0$ and $\#G_\wp$, since some digit equals $1$ and $p\ge3$. The digits $1$ recover $I$, and the digits $p-1$ recover the choice. So the $2^j$ choices for each $I$ give distinct summands in the formula for $g(X_\wp)-\lambda_{K_\wp}$. This bound counts indices, not index pairs. For $p=3$ the enlarged family contains complementary indices (for $b\ge2$, while $k_m$ is self-complementary). So the assertion on distinct pairs in~(d) concerns only the words $k_I$. In degrees $m=pu$, the same filling applies to the word of \cite[Theorem~5.4]{BockleThakur2017}. It gives at least $2^{m-p}$ exceptional indices for a prime supplied by that theorem. So exponential growth of the deficiency alone does not need Theorem~\ref{thm:deletion}. The new point is a prescribed simultaneous family in every degree $m\ge p$.
+\end{remark}
+
+Up to a twist by $-1$, which does not change the $p$-rank, the curve in (c) is the quadratic subcover of the Carlitz cover, so (c) is a concrete form of (b) for $p=3$. Part~(c) gives a non-ordinary $J_{\wp,2}$ for some $\wp$ in every degree $m\ge3$ at $q=3$. Hypothesis~6.3 has this existential quantifier. The universal assertion in \cite[Remark~5.14]{BockleThakur2017} is false. For example, $\wp=t^3+2t^2+1$ has no root in $\mathbb{F}_3$, so it is irreducible, and $H_1(\wp)=([t^2]\wp)=(2)$ is invertible, so $y^2=\wp(t)$ is ordinary. For $m=3,\dots,9$, we list irreducible polynomials by coefficient strings, constant term first. They are \texttt{1021}, \texttt{10111}, \texttt{101011}, \texttt{1010201}, \texttt{10000121}, \texttt{100001221} and \texttt{1000010111}. These have $\det H_D(\wp)\ne0$, so the curves $y^2=\wp(t)$ are ordinary. Section~\ref{sec:open} describes the supplementary check. At $q=3$, \cite[Proposition~6.5]{BockleThakur2017} gives non-ordinary full Jacobians in degrees $3,4,5$. Here the quadratic factor itself is non-ordinary for a suitable prime in every degree $m\ge3$.
+
+\section{The ternary case of Hypothesis~6.1(1) and the $3^N/4$ bound}\label{sec:ternary}
+
+Throughout this section, $q=3$. For indeterminates $Z = (Z_1,\dots,Z_w)$, let $T_w(Z)\in\mathbb{F}_3[Z]$ be the sum of the distinct monomials obtained by assigning the exponents $\lfloor j/2\rfloor$ ($0\le j<w$) to $Z_1,\dots,Z_w$, with $T_0=1$. If $k$ has base-$3$ digits $c_i$ with $\ell(k)=w$, let $Z$ list $c_i$ copies of $t^{3^i}$ for each $i$; then Lemma~\ref{lem:multivar}(a) specializes to $\Sbar(k) = (-1)^{\lfloor w/2\rfloor} T_w(Z)$ (cf.\ \cite[Theorem~12]{Thakur2013}).
+
+\begin{lemma}\label{lem:Tw-identities}
+In $\mathbb{F}_3[Z_1,\dots,Z_w]$ (the first identity for $w\ge0$; for the others take $w\ge2$ and a list $W$ of $w-2$ indeterminates):
+\begin{align}
+  T_w(Z) &= \frac{\det\bigl(Z_i^{\,j+\lfloor j/2\rfloor}\bigr)_{1\le i\le w,\, 0\le j<w}}{\prod_{1\le i<j\le w}(Z_j-Z_i)}, \label{eq:Tw-alt}\\
+  T_w(W, z, z) &= T_{w-2}(W)\prod_{u\in W}(u-z). \label{eq:Tw-pair}
+\end{align}
+Moreover, setting $K(U,V) = (V-U)T_w(W,U,V)$, we have the three-term relation
+\begin{equation}\label{eq:plucker}
+  K(x,y)K(X,Z) - K(x,Z)K(X,y) = K(x,X)K(y,Z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both sides of \eqref{eq:Tw-alt} are symmetric polynomials (the alternant vanishes whenever $Z_i=Z_j$) and invariant under common translation $Z_i\mapsto Z_i+c$: for the alternant, the exponents $j+\lfloor j/2\rfloor$ are the first $w$ integers $\not\equiv 2\pmod 3$, and by $(Z+c)^3 = Z^3+c^3$ translation acts unitriangularly on their span; for $T_w$, \eqref{eq:F-def} realizes $T_w$ as $[Y_0^2\cdots Y_d^2]\, Y_d^{2-r}\prod L(Z_i)$ ($d=\lfloor w/2\rfloor, r=w-2d$), and translation is a unitriangular change of the $Y_j$ fixing $Y_d$ modulo $(Y_j^3)$. On the top monomial the scalar is $1$, since in a triangular substitution only the diagonal choices preserve every exponent $2$.
+
+Assuming \eqref{eq:Tw-alt} for $w-2$ variables, at $z=0$ both $T_w(W,0,0)$ and the alternant quotient equal $(\prod_{u\in W} u) T_{w-2}(W)$: for $T_w$, the two $0$'s absorb both exponents $0$ and shift all remaining exponents by $1$; for the alternant, after dividing by $z_2-z_1$ and setting $z_1=z_2=0$, only the minor on the first two columns in the two special rows survives, with sign $+1$, and the remaining columns shift exponents by $3$, and cancelling $(z_1-u)(z_2-u)=u^2$ in the denominator leaves $\prod_{u\in W} u$. By translation invariance, both sides of \eqref{eq:Tw-alt} satisfy \eqref{eq:Tw-pair}. By induction from $w=0,1$, the difference of the two sides of \eqref{eq:Tw-alt} vanishes whenever $Z_i=Z_j$, hence is divisible by $\prod_{i<j}(Z_j-Z_i)$ of degree $\binom{w}{2}$; since its degree is at most $\sum_{j=0}^{w-1}\lfloor j/2\rfloor < \binom{w}{2}$ for $w\ge 2$, it vanishes identically.
+
+For \eqref{eq:plucker}, writing $\Vand(W)=\prod_{1\le i<j\le w-2}(w_j-w_i)$ for $W=(w_1,\dots,w_{w-2})$, \eqref{eq:Tw-alt} shows that $K(U,V)\Vand(W)\prod_{u\in W}(U-u)(V-u)$ is the $w\times w$ alternant with rows $W,U,V$. Over the fraction field of the indeterminates in $W$, the fixed rows are independent by their minor in the first $w-2$ columns. Fixing the $w-2$ rows $W$, these determinants are $2\times 2$ minors on a two-dimensional quotient, so \eqref{eq:plucker} is the Grassmann--Pl\"ucker relation after cancelling the common factor $\Vand(W)^2\prod_{u\in W}(x-u)(y-u)(X-u)(Z-u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ternary}]
+By \eqref{eq:Tw-pair}, removing each digit $2$ from $k$ divides $\Sbar(k)$, up to sign, by a product of differences $t^{3^i}-t^{3^j}$ ($i,j\le N$). Their roots all have degree at most $N$ (compare Proposition~\ref{prop:full-digit} and \cite[proof of Theorem~5.9]{BockleThakur2017}). Since $k\ge 3^N$, no prime of degree at most $N$ can be exceptional for $k$. We may therefore assume $k$ has digits $0$ and $1$ only, with $w$ ones at positions $0=a_0 < a_1 < \dots < a_{w-1} = N$. If $w\le 2$, then $T_w=1$, so $\Sbar(k)$ has no prime factor of degree $>N$, proving the ``only if'' part of (a).
+
+Assume now $w\ge 3$. Put $z_i = 3^{a_i}$, $Q = 3^N$, $x=t$, $y=t^Q$, $W = (t^{z_i})_{1\le i\le w-2}$,
+\[
+  f = T_w(W,x,y) = \pm \Sbar(k), \qquad B = T_{w-2}(W).
+\]
+Both $f$ and $B$ are non-zero (unique leading terms). Since $\deg f = \sum_{i=0}^{w-1}\lfloor i/2\rfloor z_i$ and $\deg B = \sum_{i=1}^{w-2}\lfloor (i-1)/2\rfloor z_i$, writing $\lfloor i/2\rfloor = \lfloor (i-2)/2\rfloor + 1$ for $i\ge 2$ gives the exact identity
+\begin{equation}\label{eq:deg-surplus}
+  \deg f - 3\deg B = \sum_{i=2}^{w-1} z_i + D', \qquad D' := \sum_{i=1}^{w-2} \left\lfloor\frac{i-1}{2}\right\rfloor (z_{i+1}-3z_i) \ge 0.
+\end{equation}
+
+\emph{Local valuation bound.} Fix $\alpha\in\Fbar_3$ and let $v$ denote order at $t=\alpha$ (extended to $\Fbar_3[t][Z]$ as the minimum order of coefficients in $Z$). Set
+\[
+  e = v(f),\quad b = v(B),\quad A = \sum_{u\in W} v(x-u),\quad \delta = v(x-y),
+\]
+\[
+  Y = \sum_{u\in W} v(y-u),\quad R = \max_{u\in W} v(y-u),\quad L = Y-R.
+\]
+Write $K_1,K_2$ for the derivatives in the first and second free slots, with $W$ held fixed. The polynomial identity remains valid after any specialization of $W$. Working first with independent slots, differentiating \eqref{eq:plucker} in $X$ and setting $X=x$ gives \[K(x,y)K_1(x,Z)-K(x,Z)K_1(x,y)=K_2(x,x)K(y,Z).\] Since $W$ and $y$ are cubes in $t$, $K_1(x,y)=\frac{d}{dt}K(t,y)$ has order at least $e+\delta-1$, and the first term on the left has order at least $e+\delta$. On the right, $K_2(x,x)=T_w(W,x,x)=B\prod_{u\in W}(u-x)$ by \eqref{eq:Tw-pair}. The minimum coefficient order is additive on products (Gauss's lemma) and $Z-y$ has order zero, so $v(K(y,Z))=v(T_w(W,y,Z))=:c$. Thus
+\[
+  e + \delta - 1 \le b + A + c.
+\]
+Specializing $Z=y$ gives $c \le b+Y$ by \eqref{eq:Tw-pair}. We also claim $c\le 2b+2L$. If $R\le b+L$, this follows from $c\le b+R+L$. Otherwise $R>b+L\ge 0$. For $u=t^{z_i}\in W$, $v(y-u)$ is either $0$ or $z_i$, so the positive values are distinct powers of $3$ and the maximum $R$ is attained at a unique $u_0\in W$. Since $y\equiv u_0\pmod{(t-\alpha)^R}$, $v(Z-u_0)=0$, and $v(u-u_0)=v(y-u)$ for $u\in W\setminus\{u_0\}$, \eqref{eq:Tw-pair} yields
+\[
+  v\bigl(T_w(W,u_0,Z)\bigr) = L + v\bigl(T_{w-2}(W\setminus\{u_0\}, Z)\bigr) \le L + b < R,
+\]
+where the inequality follows by specializing $Z=u_0$ in $T_{w-2}(W\setminus\{u_0\},Z)$. Perturbing $u_0$ by $O((t-\alpha)^R)$ does not alter a valuation strictly below $R$, so $c \le b+L \le 2b+2L$. Consequently,
+\begin{equation}\label{eq:local-E}
+  E(\alpha) := e - 3b - A - 1 + \delta \le 2L.
+\end{equation}
+At any point $\alpha$ of degree $>N$, we have $A=\delta=Y=0$, so $c\le b$ gives $e\le 2b+1$. Hence $1_{e=1} \ge e - 3b$ at every point of degree $>N$ (if $e\ge 2$, then $b\ge 1$ and $e-3b \le 1-b\le 0$).
+
+\emph{Global count.} Let $M$ be the number of simple roots of $f$ of degree $>N$ (equivalently, the total degree of simple monic prime factors of $f$ of degree $>N$). Summing $e-3b$ over all $\alpha\in\Fbar_3$ and using $\sum_{\deg\alpha\le N} A = \sum_{i=1}^{w-2} z_i$, $\sum_{\deg\alpha\le N}\delta = Q$, and $\#\{\alpha : \deg\alpha\le N\} < \sum_{s=1}^N 3^s < 3Q/2$, equation \eqref{eq:deg-surplus} leaves $2Q-z_1+D'$ before subtracting the number of points of degree $\le N$ and their sum of $E(\alpha)$. Thus
+\begin{equation}\label{eq:M-bound}
+  M > \frac{Q}{2} - z_1 + D' - \sum_{\deg\alpha\le N} E(\alpha).
+\end{equation}
+
+For $N=2$, $f = t+t^3+t^9$ satisfies $f^3-f=t^{27}-t$ and $f'=1$. All nine roots are distinct and lie in the cubic field. Exactly three are rational, leaving $6>9/4$ of degree $3$. Assume now $N\ge 3$, so \eqref{eq:M-bound} becomes
+\[
+  M > \frac{Q}{2} - C - T, \qquad C = z_1 + 3E_1 + 6E_2 - D', \qquad T = \sum_{3\le \deg\alpha\le N} E(\alpha),
+\]
+where $E_1, E_2$ are the common values of $E(\alpha)$ at degrees $1$ and $2$.
+
+At degrees $s\ge 3$, positive terms in $Y$ arise from positions $a_i = N-js$ ($j\ge 1$), and removing the maximum leaves $j\ge 2$. Since there are $24$ points of degree $3$, \eqref{eq:local-E} gives
+\[
+  T \le 2Q\left(\frac{24}{3^6-3^3} + \sum_{s\ge 4}\frac{1}{3^s-1}\right) < \frac{Q}{8}.
+\]
+At degrees $s=1,2$, the folded word has at most two ones, so $\Sbar(\kappa_s(k))=\pm 1$ and Theorem~\ref{thm:folding}(a) gives the exact order $e = \sum_i z_i \lfloor \#\{j>i : a_j\equiv a_i\pmod s\}/2\rfloor$, and likewise for $B$. The $i=0$ term of $e$ is $\lfloor (A+\delta)/2\rfloor \le A+1-\delta$ (here $A\ge 0$ and $\delta\in\{0,1\}$ are the numbers of interior positions, respectively of the position $N$, divisible by $s$), so it is absorbed by the term $-A-1+\delta$ of $E(\alpha)$; the top index $i=w-1$ contributes $0$. For any interior index $1\le i\le w-2$, let $\mu$ be the number of later interior positions in its class modulo $s$, and let $\varepsilon\in\{0,1\}$ indicate $a_i\equiv N\pmod s$. The coefficient of $z_i$ in $e-3b$ is
+\[
+  \left\lfloor\frac{\mu+\varepsilon}{2}\right\rfloor - 3\left\lfloor\frac{\mu}{2}\right\rfloor = -2\left\lfloor\frac{\mu}{2}\right\rfloor + \varepsilon(\mu\bmod 2),
+\]
+which is positive only for $\mu=\varepsilon=1$ (where it equals $1$). Let $U$, $H$, $J$, $F$ denote $z_{w-3}$, $z_{w-4}$, $z_{w-5}$, $z_{w-6}$ respectively (zero if the index is $<1$), and let $\varpi$ be the second largest interior weight at a position of the same parity as $N$ (zero if absent; $\varpi\le Q/81$). Then
+\begin{equation}\label{eq:E1E2}
+  E_1 \le U - 2H - J - 4F - \sum_{i=1}^{w-7} z_i, \qquad E_2 \le \varpi.
+\end{equation}
+
+We conclude $C+T < Q/4$ in all cases:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{$w\ge 11$:} Retaining three terms of $D'$ gives $D' \ge 3(U-3H) + 2(H-3J) + 2(J-3F)$. With \eqref{eq:E1E2}, $C \le H + J + 6\varpi \le 10Q/81 < Q/8$, so $C+T < Q/4$.
+  \item \emph{$w\le 10$, position $N-1$ absent:} If $w=3$, then $L=0$ and $z_1\le Q/9$, so $C+T\le Q/9 < Q/4$. Otherwise $U\le Q/27$. If $U\le Q/81$, then $z_1\le U$ gives $C \le 4U+6\varpi \le 10Q/81 < Q/8$. If $U=Q/27$, then positions $N-2, N-3$ both occur, so $\varpi\le H$: for $w\ge 5$, \eqref{eq:E1E2} and $z_1\le H\le Q/81$ give $C \le z_1 + 3U \le 10Q/81 < Q/8$; for $w=4$, the interior gaps from $N$ are $2$ and $3$, which share no divisor $s\ge 2$, so $L=0$ for $s\ge 2$, $E_2\le 0$, $T\le 0$, and $C+T \le 4Q/27 < Q/4$.
+  \item \emph{$w\le 10$, position $N-1$ present:} Here $a_{w-2}=N-1$ has opposite parity to $N$, so $\varpi\le H$. For $w=3$ we have $z_1=Q/3$ and $U=0$; for $w\ge4$, $z_1\le U\le Q/9$. By \eqref{eq:E1E2}, $C \le z_1+3U \le 4Q/9$, and for $w\ge 6$ we have $z_1\le J$ and the term $-3J$ absorbs $z_1$, giving $C\le 3U\le Q/3$.
+  
+  At any point $\alpha$ of exact degree $N-1$, we have $\alpha^{3^{N-1}}=\alpha$ and $\alpha^{3^N}=\alpha^3$. Applying \eqref{eq:Tw-pair} to the coincident pair $(x, t^{3^{N-1}})$, all discarded differences are non-zero at $\alpha$ (as $\deg\alpha = N-1\ge 2$), and the remaining factor at this point is $G(\alpha)^3$, since its entries are $\alpha^3$ and $(\alpha^{3^{a_i-1}})^3$, where
+  \[
+    G(t) = T_{w-2}\bigl(t,\, (t^{3^{a_i-1}})_{1\le i\le w-3}\bigr).
+  \]
+  The cube identity here concerns the value at $\alpha$. We have $G\ne 0$ (apply \eqref{eq:Tw-pair} if $a_1=1$, and otherwise use the unique leading term). The first input $t$ receives exponent $0$ in that leading term (for $a_1=1$ the same bound follows from \eqref{eq:Tw-pair}, where both copies of $t$ receive exponent $0$), so $\deg G \le \lfloor (w-3)/2\rfloor \sum_{a=1}^{N-2} 3^{a-1} \le \lfloor (w-3)/2\rfloor Q/18$ (as $(3^{N-2}-1)/2<Q/18$); for $w=3,4$, $G=1$.
+
+  If $N\ge 4$, there are at least $5Q/18$ points of exact degree $N-1$ (proper divisors of $N-1\ge 3$ are at most $N-3$, contributing at most $\sum_{s=1}^{N-3}3^s=(3^{N-2}-3)/2<3^{N-1}/6$ points). Among the interior positions only position $1$ can agree with $N$ modulo $N-1$, so $L=0$ at every point of this degree. At every non-root $\alpha$ of $G$ of degree $N-1$, we have $e=0$, $A=1$, $\delta=0$, $L=0$, so $E(\alpha) = -2-3b \le -2$ instead of $2L=0$. This reduces the bound $T<Q/8$ by at least $2(5Q/18 - \deg G)$, saving at least $4Q/9$ for $w\le 5$ and $2Q/9$ for $6\le w\le 10$; in both cases $C+T < Q/4$.
+
+  Finally, for $N=3$, $G=1$ and all $6$ points of degree $2$ have $E_2\le -2$ instead of $\varpi=0$, saving $12 = 4Q/9$ and giving $C+T < Q/4$.
+\end{itemize}
+Hence $M > Q/4$ in all cases. Every root of degree $>N$ gives a prime exceptional for $k$ (since $k < 3^{N+1}-1$), completing the proof.
+\end{proof}
+
+\begin{remark}
+Not every exceptional factor is simple: for $k$ with ones at positions $0$, $1$, $3$, $5$, $7$, $9$, $11$, $13$, $15$, the irreducible $P = t^{16}+t^8-1$ divides $\Sbar(k)$ to multiplicity $3$. Call a word eligible if it satisfies the hypotheses of Theorem~\ref{thm:ternary}(b). All eligible words with $N\le6$ give $M/3^N\ge2/3$, with equality at $k=13$. Here it suffices to check digits in $\{0,1\}$, since removing interior digits $2$ keeps a word eligible and changes neither $M$ nor $N$ by Proposition~\ref{prop:full-digit}. These finite checks do not decide whether $1/4$ can be improved.
+\end{remark}
+
+\begin{remark}[A slightly larger constant]\label{rem:43-162}
+The proof gives slightly more: keeping $T<Q/9$ yields $C+T<19Q/81$ in every case, so $M>43\cdot3^N/162$ (about $0.2654\cdot 3^N$). Indeed, $3^s/(3^s-1)\le 81/80$ for $s\ge4$ gives $\sum_{s\ge4}(3^s-1)^{-1}\le\frac{81}{80}\cdot\frac1{54}=\frac3{160}$, so $T\le 2Q\bigl(\frac{24}{702}+\frac3{160}\bigr)=\frac{991}{9360}Q<\frac Q9$. In the case list of the proof, $C\le 10Q/81$ when $w\ge11$, and when $w\le10$ with position $N-1$ absent, except that $C+T\le Q/9$ for $w=3$ and $C+T\le 4Q/27$ for $w=4$ with $U=Q/27$. When $N-1$ is present and $N\ge4$, the saving of at least $4Q/9$ (for $w\le5$, where $C\le4Q/9$) or $2Q/9$ (for $6\le w\le10$, where $C\le Q/3$) gives $C+T<Q/9$ and $C+T<Q/3-2Q/9+Q/9=2Q/9$, respectively; for $N=3$ it gives $C\le0$, and $T\le0$ because no interior position is $\equiv N\pmod 3$, so $L=0$ at the points of degree $3$; hence $C+T\le0$. Each total is less than $19Q/81$, and $Q/2-19Q/81=43Q/162$. For $N=2$, $M=6>43\cdot9/162$. This uses the non-strict bound on $\deg G$. We keep the constant $1/4$ in Theorem~\ref{thm:ternary}(b).
+\end{remark}
+
+\section{Counterexamples to Hypotheses~6.1(2), 6.1(4), and 6.4}\label{sec:counterexamples}
+
+We prove Proposition~\ref{prop:counterexamples} with self-contained certificates.
+
+\subsection{Certificate C1: Hypothesis~6.1(4) at $q=4$, $k=41$}
+Write $41 = 1 + 2\cdot 4 + 2\cdot 4^2$. Then $\ell(41)=5$ and $2\cdot 41 = 82 = 2 + 0\cdot 4 + 1\cdot 4^2 + 1\cdot 4^3$ has $\ell(82)=4$; both $\lfloor 5/3\rfloor$ and $\lfloor 4/3\rfloor$ equal $1$, so $k=41$ is odd and optimum with $L(41)=1$. In characteristic $2$,
+\[
+  \Sbar(41) = \sum_{\theta\in\mathbb{F}_4} (t+\theta)^{41} = \sum_{\theta\in\mathbb{F}_4} (t^{32}+\theta^2)(t^8+\theta^2)(t+\theta) = t^{32}+t^8,
+\]
+since $\sum_{\theta\in\mathbb{F}_4}\theta^j$ equals $1$ if $3\mid j$ ($j>0$) and $0$ otherwise. The only digit pair summing above $3$ is $(c_1,c_2)=(2,2)$, so $R(41) = t^{16}+t^4$ and $\Sbar(41)=R(41)^2$. Moreover $R(82)=1$, so $\Rbar(41)=R(41)$. Thus $R(41)$ is a proper divisor of $\Sbar(41)$, yet the digits $\{1,2,2\}$ contain neither $[1,1,2]$ nor $[1,1,1,1]$.
+
+\subsection{Certificate C2: Hypothesis~6.1(2) at $q=3$, $k=1+3^3+3^5+3^{15}$}
+Here $R(k)=1$ and $I(k) = \Sbar(k) = e_2(t, t^{3^3}, t^{3^5}, t^{3^{15}})$. For any $s\ge 1$, the folded exponent $\kappa_s(k)$ is obtained by reducing the number of ones in each residue class modulo $s$ to its parity; whenever at least three positions agree modulo $s$, $\kappa_s(k)$ has at most two ones, so $\Sbar(\kappa_s(k))=\pm 1$ and Theorem~\ref{thm:folding}(a) gives the exact valuation $v_P(I(k)) = \beta_s(k)$ for every prime $P$ of degree $s$:
+\[
+  \beta_1 = 1 + 3^3 = 28,\qquad \beta_2 = 3^3 = 27,\qquad \beta_3 = 1,\qquad \beta_5 = 1,
+\]
+and $\beta_s = 0$ for all $s\notin\{1,2,3,5\}$ (since the pairwise differences are $3,5,15,2,12,10$, and no triple agrees modulo any other $s$).
+For such $s$, not every prime of degree $s$ divides $I(k)$. If $s$ divides one of the differences ($s\in\{4,6,10,12,15\}$), exactly one pair of positions agrees modulo $s$, the folded exponent $\kappa_s(k)$ has two digits $1$, $\Sbar(\kappa_s(k))=\pm 1$, and $v_P(I(k))=\beta_s=0$ for all $P$ of degree $s$. Otherwise the four positions are distinct modulo $s$ (so $s\ge 7$), $\Sbar(\kappa_s(k))$ is a non-zero polynomial of degree at most $3^{s-1}+3^{s-2}$, which is less than the number $s\pi_3(s) > 0.9\cdot 3^s$ of points of degree $s$, so some prime of degree $s$ does not divide $\Sbar(\kappa_s(k))$ and has $v_P(I(k))=0$. Since $[n]\mid I(k)$ requires every prime of every degree dividing $n$ to divide $I(k)$, the only brackets dividing $I(k)$ are $[1],[2],[3],[5]$. Any bracket product $B = [1]^a[2]^b[3]^c[5]^d$ dividing $I(k)$ satisfies $a+b+c+d \le v_t(I(k)) = 28$. To prevent $I(k)/B$ from containing all primes of degree $2$, $3$, or $5$, one would need $b\ge 27$, $c\ge 1$, and $d\ge 1$, requiring $b+c+d \ge 29 > 28$. Hence for every bracket product $B\mid I(k)$, the cofactor $I(k)/B$ is divisible by all primes of at least one degree in $\{2,3,5\}$. In fact the cofactor $I(k)/B$ always contains a non-exceptional prime, by the following check. Primes of degree $2$ are never exceptional \cite[Proposition~5.5(6)]{BockleThakur2017}. For $s=3,5$ take the primes $t^3+2t^2+1$ and $t^5+t^4+t^2+1$; any exponent $k'$ to test satisfies $0<k'<3^s-1$. By Proposition~\ref{prop:full-digit} we may erase all digits $2$ of $k'$, since the removed brackets $[n]$ have $n<s$. At most two digits $1$ give $\Sbar=\pm1$. Summing monic powers gives $S_1(-13)\equiv2$ modulo the cubic. Modulo the quintic it gives $S_2(-121)\equiv1$ and $S_2(-40)\equiv1+2t^2+2t^3+2t^4$. Every word with four ones in five positions is a cyclic shift of $40$. A shift raises the value at a root to a power of $3$. For three ones in positions $a<b<c$, the value at a root $\alpha$ is $\pm(\sigma^a+\sigma^b+\sigma^c)\alpha$, where $\sigma(\alpha)=\alpha^3$. Over $\mathbb F_3$ we have $\gcd(Z^a+Z^b+Z^c,Z^5-1)=Z-1$, because $1+Z+\dots+Z^4$ is irreducible. As $\sigma^5\alpha=\alpha$, vanishing would force $\alpha^3=\alpha$, which is impossible in degree $5$.
+
+\subsection{Certificate C3: Hypothesis~6.4 (last clause) at $q=3$, $k=1+3^3+3^8+3^{18}$}
+By the same calculation (pairwise differences $3,8,18,5,15,10$), the exact valuations at all primes of degrees $1,2,3,5$ are $\beta_1=28$, $\beta_2=1$, $\beta_3=1$, $\beta_5=27$, and the brackets dividing $I(k)$ are $[1],[2],[3],[5]$. At least three of the positions $0,3,8,18$ agree modulo $s$ exactly when $s\in\{1,2,3,5\}$. Outside these four degrees a collision occurs only at $s\in\{4,6,8,9,10,15,18\}$, each time a single pair, so $\Sbar(\kappa_s(k))=\pm1$ there. For every other $s$ the four positions are distinct modulo $s$ (so $s\ge7$), and the degree comparison of Certificate~C2 applies. Every bracket divisor $[1]^a[2]^b[3]^c[5]^d$ of $I(k)$ has $a+b+c+d\le 28$, $b\le 1$, $c\le 1$, $d\le 27$. Comparing exponent vectors from the largest index downwards, the lexicographically largest bracket divisor of $I(k)$ is therefore $I_b(k) = [5]^{27}[3]$, which uses multiplicity $28$ at each of the three linear primes (in agreement with Corollary~\ref{cor:h64}) and leaves $[2]\nmid I_b(k)$ (both as polynomials and in the sense $n_2=0$), contradicting the ``if'' direction of the last clause of Hypothesis~6.4 since $0\equiv 8\equiv 18\pmod 2$.
+This extends the convention of \cite[p.~991]{BockleThakur2017}: $I_b(k)$ is the divisor of $I(k)$ of the form $\prod_{i\ge1}[i]^{n_i}$ that is largest for the order in which the divisor with the larger largest index $i$ (with $n_i>0$) is larger, and, if these indices agree, the one with the larger $n_i$ is larger. (Under the reverse convention, comparing from the smallest index upwards, the largest bracket divisor would be $[1]^{28}$ and the clause would fail for $n=2,3,5$ as well.) When the largest index and its exponent agree, we continue the comparison with the next smaller index, down to index $1$; see Remark~\ref{rem:h64-order}.
+
+\begin{corollary}[Total-count clause of Hypothesis~6.4]\label{cor:h64}
+Let $q=3$ and $k=\sum_{i=0}^d 3^{k_i}$ with $0\le k_0<\dots<k_d$ and $d\ge2$. Then $R(k)=1$ and $I(k)=\Sbar(k)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Every monic linear prime $P$ satisfies
+  \[
+    v_P(I(k))=\beta_1(k)=\sum_{i=0}^d 3^{k_i}\Bigl\lfloor\frac{d-i}{2}\Bigr\rfloor=\sum_{r=1}^{\lfloor d/2\rfloor}\sum_{i=0}^{d-2r}3^{k_i}.
+  \]
+  Order bracket products $\prod_{i\ge1}[i]^{n_i}$ by comparing exponent vectors lexicographically, first at the largest index, then its exponent, and then the remaining indices downward to index $1$. Let $I_b(k)=\prod_{i\ge1}[i]^{n_i}$ be the largest bracket divisor of $I(k)$ in this order. Then $\sum_{i\ge1}n_i=\beta_1(k)$.
+  \item For $n\ge1$, $\beta_n(k)=\sum_{i=0}^d 3^{k_i}\lfloor\mu_i/2\rfloor$ with $\mu_i=\#\{j>i : k_j\equiv k_i\pmod n\}$. Hence $\beta_n(k)>0$ if and only if $n\mid\gcd(k_b-k_a,k_c-k_b)$ for some $0\le a<b<c\le d$. In that case $n\le (k_d-k_0)/2\le k_d/2$, and every prime of degree $n$ divides $I(k)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Every non-zero digit of $k$ equals $1$, so $c_i+c_j-2\le0$ for all pairs; hence $R(k)=1$ and $I(k)=\Sbar(k)$. Apply Theorem~\ref{thm:folding}(a) with $p=3$, $D=2$ and $s=n$. All pair terms vanish, a zero digit contributes $\gamma(b)-\gamma(b)=0$, and at the digit in position $k_i$ the value $b$ of that theorem is $\mu_i$. Since $\gamma(\mu+1)-\gamma(\mu)=\lfloor\mu/2\rfloor$, this gives the formula for $\beta_n(k)$. For $n=1$ we have $\mu_i=d-i$, and the double sum follows by counting the $r$ with $1\le r\le (d-i)/2$.
+
+(a) The degree-one folded exponent of Theorem~\ref{thm:folding} is the single digit $(d+1)\bmod2$. Its leading power sum is $\Sbar(0)=1$ or $\Sbar(1)=S_0(-1)=1$, so no linear prime divides it, and Theorem~\ref{thm:folding}(a) gives $v_P(I(k))=\beta_1(k)$ exactly. Each $[i]=t^{3^i}-t$ is squarefree and divisible by every linear prime exactly once, so a bracket divisor $B=\prod[i]^{n_i}$ of $I(k)$ has $\sum n_i=v_P(B)\le\beta_1(k)$. Bracket exponents are unique: at the largest index where two finite exponent vectors differ, a prime of that degree distinguishes the products. The set of bracket divisors is finite and the order is total, so $I_b(k)$ exists and is unique. If $\sum n_i<\beta_1(k)$ for $B=I_b(k)$, then $I(k)/I_b(k)$ is divisible by all three linear primes, hence by their product $[1]$. Then $[1]I_b(k)$ divides $I(k)$; it agrees with $I_b(k)$ at every index above $1$ and has a larger exponent at index $1$, so it is larger. This contradicts maximality.
+
+(b) Every term of $\beta_n(k)$ is non-negative, so $\beta_n(k)>0$ if and only if some $\mu_a\ge2$, that is, if and only if three positions $k_a<k_b<k_c$ agree modulo $n$. This is the gcd condition, and it gives $2n\le k_c-k_a\le k_d-k_0$. The last assertion is the bound $v_P(I(k))\ge\beta_n(k)$ of Theorem~\ref{thm:folding}(a).
+\end{proof}
+
+Part~(a) also follows directly from \cite[Theorem~4.2]{BockleThakur2017}. In that expansion, giving the weight $\lfloor (d-i)/2\rfloor$ to the position $k_i$ is the unique assignment of least $t$-degree, by the exchange argument of Remark~\ref{rem:nonvanishing} with the inequality reversed, and its coefficient is $\pm1$. So $v_t(\Sbar(k))=\beta_1(k)$, and the invariance $S_d(-k)(t+\theta)=S_d(-k)$ for $\theta\in\Fq$ (see the proof of \cite[Proposition~5.5(4)]{BockleThakur2017}) gives the same order at every linear prime. The count then follows as in the proof of~(a). For $k=2299$, part~(a) gives $32$, in agreement with \cite[p.~992]{BockleThakur2017}; for Certificate~C3 it gives $28$. Part~(b) does not give the support clause $n_i=0$ for $i>k_d/2$ of Hypothesis~6.4. It would suffice to show $E_n\nmid I(k)$ for every $n>k_d/2$, since $E_n\mid[n]$. In this range $\beta_n(k)=0$ by~(b), so Theorem~\ref{thm:folding}(a) gives $E_n\mid I(k)$ if and only if $E_n\mid\Sbar(\kappa_n(k))$. We do not rule this out. Even then, a factor $[n]$ of $I_b(k)$ would also need $E_s\mid I(k)$ for every $s\mid n$. We do not claim the converse of the last assertion in (b). The support clause therefore remains open.
+
+\begin{remark}[The order on bracket divisors]\label{rem:h64-order}
+The full downward comparison in Corollary~\ref{cor:h64} is needed. The parenthetical of \cite[p.~991]{BockleThakur2017} names only the largest index and its exponent. Under that literal two-step reading, $[5]^{27}$ and $[5]^{27}[3]$ tie in Certificate~C3, the maximum is not unique, and $[5]^{27}$ has only $27$ brackets. The products $[5]^{27}[1]$ and $[5]^{27}[2]$ tie as well. Each tied maximum omits $[2]$ or $[3]$, since covering both would need $27+1+1>28$ linear multiplicities. So the last clause fails at $n=2$ or $n=3$ however the tie is broken. The count in Corollary~\ref{cor:h64}(a) holds under any total order in which $[1]B$ is larger than $B$ for every $B$, including the order that compares from index $1$ upwards.
+\end{remark}
+
+\subsection{Certificate C4: Infinite family refuting Hypothesis~6.1(2) for every odd prime $q\ge 5$}
+Fix an odd prime $q\ge 5$, an integer $3\le j\le q-1$, and distinct primes $h_1,\dots,h_j$. Put $M = \prod_{i=1}^j h_i$, $a_i = M/h_i$, and $k = (q+1-j) + \sum_{i=1}^j q^{a_i}$. Here $\ell(k)=q+1$, $d=1$, $r=2$, and $R(k)=1$ (every pair of digits sums to at most $q-1$). Expanding \eqref{eq:F-def} gives $I(k) = -e_2(t,\dots,t, t^{q^{a_1}},\dots,t^{q^{a_j}})$ with $q+1-j$ copies of $t$. Translating every entry by $-t$ leaves $e_2$ unchanged modulo $q$ (the linear cross term has coefficient $q$, and $q\mid\binom{q+1}{2}$ for odd $q$), giving
+\[
+  I(k) = -\sum_{1\le i < l \le j} [a_i][a_l].
+\]
+At any $\alpha\in\Fq$, $[a_i] = -(t-\alpha) + O((t-\alpha)^q)$, so $I(k)$ vanishes to order exactly $2$ at every linear prime (since $\binom{j}{2}\not\equiv 0\pmod q$ for $3\le j\le q-1$). At any root of exact degree $h_i$, every $[a_l]$ ($l\ne i$) vanishes, so every prime of degree $h_i$ divides $I(k)$. At any root of exact degree $h_i h_l$ ($i\ne l$), only $[a_i]$ and $[a_l]$ are non-zero, so no prime of degree $h_i h_l$ divides $I(k)$. Consequently, no bracket $[n]\mid I(k)$ can cover two distinct degrees $h_i, h_l$ (else $[n]$ would contain all primes of degree $h_i h_l$). Since each bracket consumes a linear factor and $v_t(I(k))=2$, any bracket product dividing $I(k)$ has at most two factors, counted with multiplicity, leaving at least $j-2$ of the degrees $h_1,\dots,h_j$ completely present in $I(k)/B$ for every bracket divisor $B\mid I(k)$. (For example, $q=5$, $j=3$, $(h_1,h_2,h_3)=(2,3,5)$ gives $k=3+5^6+5^{10}+5^{15}$.) \qed
+
+\section{Limitations, open questions, and computational verification}\label{sec:open}
+
+\subsection{Open questions}
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Hypothesis~6.1(1) for primes $q>3$.} The ternary proof in Section~\ref{sec:ternary} relies on the fact that at $q=3$, the alternant has blocks of size $q-1=2$, allowing a single two-row Pl\"ucker relation to control multiplicities via $e\le 2b+1$. For primes $q\ge 5$, we do not obtain an analogous $(q-1)$-fold local multiplicity bound. Exhaustive tests for $q=5$ ($k<3125$), $q=7$ ($k<2401$), and $q=11$ ($k<363$) show no counterexample among $2{,}236$ hypothesis cases (the method for this supplementary search is described below).
+  \item \emph{Sharp constant in Theorem~\ref{thm:ternary}(b).} All eligible ternary words tested (see the remark after Theorem~\ref{thm:ternary}) satisfy $M/3^N \ge 2/3$ (with equality at $k=13$). Can $1/4$ be improved to $2/3$?
+  \item \emph{Non-exceptional primes in every degree (\cite[Remark~5.3(c)]{BockleThakur2017}).} Do non-exceptional primes exist in every degree $m$ for fixed $q>2$? For prime $q$, Theorem~\ref{thm:folding}(a) shows that if some prime of degree $s$ is exceptional for no exponent, then $m_s=\beta_s(k)$ for every $k>0$. Primes of degree $1$ and $2$ are never exceptional \cite[Proposition~5.5(6)]{BockleThakur2017}, so $m_1=\beta_1(k)$ and $m_2=\beta_2(k)$ always. For $q=3$, a positive answer in every degree $s>k_d/2$ would give the support clause of Hypothesis~6.4 through Corollary~\ref{cor:h64}(b).
+  \item \emph{Four-digit bracket rule.} For $q=3$ and four digits $1$, Theorem~\ref{thm:folding}(a) determines the exact valuations $\beta_s(k)$ at all degrees where three positions agree modulo $s$. J.~A.~Lara Rodr\'iguez has conjectured a precise recipe for the four-digit case, that is, the family $k=1+q^m+q^{m+n}+q^{m+n+s}$ discussed after Hypothesis~6.4 \cite[pp.~991--992]{BockleThakur2017}. This is recorded in \cite{ThakurUpdates} (entry for publication~(66), dated May 2017); the recipe itself is not stated there.
+\end{enumerate}
+
+\subsection{Computational verification}
+The two direct uses of finite witnesses for the existence theorems are listed below. The corollaries asserting existence inherit these checks.
+\begin{itemize}[leftmargin=2em]
+  \item Theorem~\ref{thm:h63}(a) uses the $11$ monic polynomials over $\mathbb{F}_3$ of degrees $3\le m\le 13$ in Table~\ref{tab:11-witnesses}.
+  \item Theorem~\ref{thm:deletion}(a) (via Proposition~\ref{prop:zero-primes}) uses $46$ explicit monic irreducible polynomials over $\mathbb{F}_3$ ($40$ degrees in $[3,47]$), $\mathbb{F}_4$ ($5$ degrees in $\{6,7,8,11,15\}$), and $\mathbb{F}_5$ ($m=9$).
+\end{itemize}
+All $46$ witnesses for Theorem~\ref{thm:deletion}(a) appear in Table~\ref{tab:46-witnesses}, and Proposition~\ref{prop:zero-primes} states the $71$ comparisons as exact integer tests. From the directory containing \texttt{verify/} and \texttt{data/}, run \texttt{python3 verify/audit\_verify.py} with assertions enabled (not with \texttt{-O}). The script uses standard-library Python and exact arithmetic over $\Fq$, and tests irreducibility by Rabin's test ($X^{q^m}\equiv X\pmod P$ and $\gcd(P, X^{q^{m/\ell}}-X)=1$ for prime $\ell\mid m$). For this check use the manuscript source under the name \texttt{paper.tex}. It reads Tables~\ref{tab:11-witnesses} and~\ref{tab:46-witnesses} from \texttt{paper.tex} and checks that they agree with its hard-coded copy of the $11$ words of Table~\ref{tab:11-witnesses} and with the $326$ data rows in \texttt{data/}, which include the $46$ words of Table~\ref{tab:46-witnesses}. The other $280$ rows are supplementary witnesses at pairs $(q,m)$ that the analytic estimate already covers. For prime powers $3\le q\le32$ and $q\le m<120$ it compares the right-hand side of \eqref{eq:grouped-bound} with $m\pi_q(m)/q^m$ by the exact test of Proposition~\ref{prop:zero-primes}, and checks that the pairs where the right side is at least this value are exactly the $46$ pairs of Table~\ref{tab:46-witnesses}, all covered by the data. Among the other pairs the smallest relative gap is about $0.0098$, at $(q,m)=(3,39)$. The script checks the power sums in Certificate~C1 and Remark~\ref{rem:nonprime-h63} by summing monic powers ($R(82)=1$ is read off from the base-$4$ digits $2,0,1,1$ of $82$ and is not computed), Certificates~C2--C3 at all primes of degrees $1,2,3,5$, and Certificate~C4 on a sample of primes. For C2--C4 the code evaluates the displayed reduced expressions, omitting the overall sign in C4 since it only tests valuations. The sample polynomials for Remark~\ref{rem:explicit-families} are checked for irreducibility. Their zero patterns follow by inspecting the exponents.
+
+The direct proof of Theorem~\ref{thm:h63}(a) relies on the finite computation behind Table~\ref{tab:11-witnesses}. The proof of Theorem~\ref{thm:deletion}(a) relies on Table~\ref{tab:46-witnesses} and on the exact test for the $71$ pairs. The script reproduces all of these. The calculations for the remaining examples are separate from these existence proofs.
+
+The following supplementary calculations are independent of the proofs and are outside the supplied script. We give algorithms to reproduce them.
+\begin{itemize}[leftmargin=2em]
+  \item The example in the introduction is checked by summing monic powers of degrees $3$ and $2$ modulo the displayed sextic, after testing irreducibility. For Example~\ref{ex:twelve}, work modulo $P$ and evaluate \eqref{eq:F-def} at $X_i=t^{3^i}$ for the selected positions. Multiply one linear factor at a time, discarding terms exceeding any target exponent in the $Y$ variables. At weights $8,9,10,11,12$, respectively, the numbers of vanishing coefficients are $0,220,66,12,1$. The ordinary examples following Corollary~\ref{cor:nonordinary} can be checked by Rabin's test and elimination on $H_D$.
+  \item For the degree-$16$ example in Section~\ref{sec:ternary}, check irreducibility and sum $a^k$ over all monic $a$ of degree $4$, reducing modulo $P^4$. The residue vanishes modulo $P^3$ and is non-zero modulo $P^4$.
+  \item For the multiplicity and the ratio $M/3^N\ge2/3$ in the remark after the proof of Theorem~\ref{thm:ternary}, compute $\Sbar(k)$ from \eqref{eq:F-def} and factor it over $\mathbb{F}_3$. Alternatively, with $f=\Sbar(k)$, put $g=\gcd(f,f')$, $u=f/g$ and $B_N=\prod_{s=1}^N[s]$. Then $M=\deg u-\deg\gcd(u,gB_N)$. Indeed, $u$ contains one copy of each prime whose multiplicity in $f$ is prime to $3$. The gcd removes those that are repeated in $f$ or have degree at most $N$.
+  \item In open question~(1), the end-digit conditions and Theorem~\ref{thm:digits} give $1119,1020,97$ exponents meeting these conditions for $q=5,7,11$, respectively. For each such $k$ let $N$ be its top position and put $B_N=\prod_{s=1}^N[s]$. Replace the interior digits $q-1$ by zero; by Proposition~\ref{prop:full-digit} this preserves all factors of degree $>N$. For the resulting word put $f=\Sbar(k)$. In every case the remainder of $f' B_N$ modulo $f$ is non-zero. If all prime factors had degree at most $N$, multiplication by $B_N$ would restore every multiplicity lost on differentiation, giving divisibility. A factor of degree $>N$ is exceptional under the high-digit condition.
+\end{itemize}
+
+\appendix
+\section{Witnesses for Proposition~\ref{prop:zero-primes}}\label{app:witnesses}
+Table~\ref{tab:46-witnesses} lists, for each of the $46$ pairs $(q,m)$ at which the right-hand side of \eqref{eq:grouped-bound} is not smaller than $m\pi_q(m)/q^m$, a monic irreducible $P\in\Fq[X]$ of degree $m$ with $[X^{qj-i}]P=0$ for all $j\ge 1$. (The first $11$ rows coincide with Table~\ref{tab:11-witnesses}.) Coefficients are listed from the constant term to the leading term. For $q=4$, $\mathbb{F}_4=\mathbb{F}_2[\omega]/(\omega^2+\omega+1)$ and the symbols $2,3$ denote $\omega,\omega+1$ (irreducibility and the zero pattern are invariant under exchanging $2$ and $3$). To check a row one verifies the zero pattern by inspection and irreducibility by Rabin's test: $X^{q^m}\equiv X \pmod P$ and $\gcd(P, X^{q^{m/\ell}}-X)=1$ for every prime $\ell\mid m$.
+
+{\footnotesize
+\begin{longtable}{@{}rrrl@{}}
+\caption{Monic irreducibles with $[X^{qj-i}]P=0$ for all $j\ge 1$ (coefficients $c_0c_1\cdots c_m$).}\label{tab:46-witnesses}\\
+\toprule
+$q$ & $m$ & $i$ & $P(X)$ \\
+\midrule
+\endfirsthead
+\toprule
+$q$ & $m$ & $i$ & $P(X)$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+3 & 3 & 1 & \texttt{1201} \\
+3 & 4 & 1 & \texttt{21001} \\
+3 & 5 & 2 & \texttt{102101} \\
+3 & 6 & 1 & \texttt{2102101} \\
+3 & 7 & 1 & \texttt{22020011} \\
+3 & 8 & 2 & \texttt{201000001} \\
+3 & 9 & 1 & \texttt{2100102101} \\
+3 & 10 & 1 & \texttt{11022001021} \\
+3 & 11 & 2 & \texttt{200100200101} \\
+3 & 12 & 1 & \texttt{1102200001201} \\
+3 & 13 & 1 & \texttt{12012021012011} \\
+3 & 14 & 2 & \texttt{100200000201101} \\
+3 & 15 & 1 & \texttt{1200102101002201} \\
+3 & 16 & 1 & \texttt{20022012002020021} \\
+3 & 17 & 2 & \texttt{100000202201100001} \\
+3 & 18 & 1 & \texttt{2200100100000102001} \\
+3 & 19 & 1 & \texttt{11022001000001002001} \\
+3 & 20 & 2 & \texttt{100002102201201100001} \\
+3 & 21 & 1 & \texttt{2202202101102001102201} \\
+3 & 22 & 1 & \texttt{11001020001010011022021} \\
+3 & 23 & 2 & \texttt{200101000102100201102101} \\
+3 & 24 & 1 & \texttt{1100001201200101100100001} \\
+3 & 25 & 1 & \texttt{20000012002011020000021021} \\
+3 & 26 & 2 & \texttt{100000002202200101002102001} \\
+3 & 27 & 1 & \texttt{1000000101201000001102202201} \\
+3 & 28 & 1 & \texttt{10020022000010001001012022011} \\
+3 & 29 & 2 & \texttt{201002002202100100202201100101} \\
+3 & 30 & 1 & \texttt{1100202202102101100102201102201} \\
+3 & 31 & 1 & \texttt{21020011012000002012002011021001} \\
+3 & 32 & 2 & \texttt{202000102202202101200000201102001} \\
+3 & 33 & 1 & \texttt{2000101102102001000200102202200001} \\
+3 & 34 & 1 & \texttt{21010010002020010020021000000012011} \\
+3 & 35 & 2 & \texttt{200200202102100102002102200202001101} \\
+3 & 36 & 1 & \texttt{1201002101201002200000200101000000001} \\
+3 & 38 & 2 & \texttt{102101201201000002000001001000202200001} \\
+3 & 40 & 1 & \texttt{22002000001022022010022022000020020002011} \\
+3 & 41 & 2 & \texttt{101102100101101102002102102001000201201201} \\
+3 & 42 & 1 & \texttt{2001001001000202202201100102102102200000201} \\
+3 & 44 & 2 & \texttt{200100102102200202200000201201102200002101201} \\
+3 & 47 & 2 & \texttt{100100101101100102200102000000101100102202101001} \\
+4 & 6 & 1 & \texttt{1210011} \\
+4 & 7 & 2 & \texttt{22033001} \\
+4 & 8 & 1 & \texttt{231030101} \\
+4 & 11 & 2 & \texttt{210330033001} \\
+4 & 15 & 2 & \texttt{3203020021033301} \\
+5 & 9 & 2 & \texttt{4410224101} \\
+\end{longtable}
+}
+
+\section*{Use of AI tools}
+
+This work was developed with AI models (OpenAI GPT-6.3 Astra and Codex, Anthropic Fable and Claude, and Google Gemini 4 Neon). They helped find proofs, draft the text, write the verification scripts, and review the manuscript. The author takes full responsibility for the content.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

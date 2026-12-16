@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exceptional primes and factorizations of leading power sums over F_q[t]"
+type: software
+authors:
+  - family-names: Shai
+    given-names: Saar
+preferred-citation:
+  type: unpublished
+  title: "Exceptional primes and factorizations of leading power sums over F_q[t]"
+  authors:
+    - family-names: Shai
+      given-names: Saar
+  year: 2026
+  notes: "Preprint; arXiv identifier to be added"
