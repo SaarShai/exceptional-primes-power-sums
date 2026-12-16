@@ -63,4 +63,4 @@ The file `CITATION.cff` gives the same information in a machine-readable form.
 
 ## Licence
 
-The author has not yet chosen a licence for this repository.
+The code in `verify/` is under the MIT License (see `LICENSE`). The paper and the data in `data/` are under CC BY 4.0 (see `LICENSE-CC-BY-4.0.md`).
