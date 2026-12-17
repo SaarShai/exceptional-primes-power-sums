@@ -2,6 +2,8 @@
 
 Status: preprint; arXiv identifier to be added.
 
+New to the topic? Start with the [plain-language guide](docs/explainer.md).
+
 This repository holds the paper by Saar Shai, its LaTeX source, and the script and data that check its finite computations.
 
 ## Summary
@@ -12,6 +14,7 @@ The paper studies the prime factors of leading power sums over the polynomial ri
 
 - `paper/` holds the LaTeX source `paper.tex`, the bibliography `references.bib`, the generated `paper.bbl` and the compiled `paper.pdf`.
 - `verify/audit_verify.py` is the verification script.
+- `docs/` holds a plain-language guide, `explainer.md`, with its figure and the script `make_figure.py` that regenerates and checks the figure.
 - `data/` holds the 326 witness polynomials over F_3, F_4 and F_5, in `words3.txt`, `words4.txt` and `words5.txt`.
 
 ## How to reproduce

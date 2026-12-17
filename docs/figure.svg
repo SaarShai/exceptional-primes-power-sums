@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="444" viewBox="0 0 880 444" role="img" aria-labelledby="t d">
+<title id="t">Sharp deletion threshold for q = 3, m = 12</title>
+<desc id="d">Base-3 digits of k_12. Deleting up to 3 digits keeps the degree-12 prime P = t^12 + t^4 + t + 1 as a factor; deleting the top 4 digits leaves no prime factor of degree 12.</desc>
+<rect x="0" y="0" width="880" height="444" fill="#ffffff"/>
+<text x="40" y="34" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="start" font-weight="bold">Deleting base-3 digits of k = 1 + 3 + 3² + … + 3¹¹ (q = 3, m = 12)</text>
+<text x="40" y="56" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Threshold ⌊m/q⌋ = 4. One prime of degree 12 survives every deletion of at most 3 digits.</text>
+<text x="40" y="74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">One fixed deletion of 4 digits defeats every prime of degree 12.</text>
+<text x="59.0" y="172" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="middle" font-weight="normal">position 11</text>
+<text x="521.0" y="172" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="middle" font-weight="normal">position 0</text>
+<text x="40" y="110" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">No deletions</text>
+<rect x="40" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="59.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="82" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="101.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="124" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="143.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="166" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="185.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="208" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="227.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="250" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="269.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="292" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="311.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="334" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="353.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="376" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="395.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="418" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="437.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="460" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="479.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="502" y="118" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="521.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<text x="558" y="144" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#116329" text-anchor="start" font-weight="bold">✓ P divides</text>
+<text x="40" y="200" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Delete 3 digits (here positions 9, 5, 2)</text>
+<rect x="40" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="59.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="82" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="101.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="124" y="208" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="143.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="166" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="185.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="208" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="227.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="250" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="269.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="292" y="208" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="311.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="334" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="353.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="376" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="395.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="418" y="208" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="437.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="460" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="479.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="502" y="208" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="521.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<text x="558" y="234" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#116329" text-anchor="start" font-weight="bold">✓ P divides</text>
+<text x="40" y="290" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Delete the top 4 digits (positions 8 to 11)</text>
+<rect x="40" y="298" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="59.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="82" y="298" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="101.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="124" y="298" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="143.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="166" y="298" width="38" height="38" rx="5" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="185.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
+<rect x="208" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="227.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="250" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="269.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="292" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="311.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="334" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="353.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="376" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="395.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="418" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="437.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="460" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="479.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<rect x="502" y="298" width="38" height="38" rx="5" fill="#dbe9ff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="521.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0b57d0" text-anchor="middle" font-weight="bold">1</text>
+<text x="558" y="324" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#b42318" text-anchor="start" font-weight="bold">✗ no degree-12 prime divides</text>
+<text x="558" y="260" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">same for all 299 ways</text>
+<text x="558" y="276" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">to delete 0 to 3 digits</text>
+<text x="558" y="350" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">(P itself: 0 of 495 ways</text>
+<text x="558" y="366" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">to delete 4 digits)</text>
+<text x="40" y="386" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">P = t¹² + t⁴ + t + 1 over F₃. “P divides” means P divides the leading power sum of the remaining digits.</text>
+<text x="40" y="405" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Counts 299 and 495: Example 4.6 of the paper, which writes X for t.</text>
+<text x="40" y="424" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Bottom row, every prime of degree 12: Theorem 1.2(b).</text>
+</svg>
