@@ -1,6 +1,6 @@
 # Exceptional primes and factorizations of leading power sums over F_q[t]
 
-Status: preprint; arXiv identifier to be added.
+Working preprint. Submitted to arXiv.
 
 New to the topic? Start with the [plain-language guide](docs/explainer.md).
 
