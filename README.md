@@ -1,6 +1,6 @@
 # Exceptional primes and factorizations of leading power sums over F_q[t]
 
-Working preprint. Submitted to arXiv.
+Working preprint.
 
 New to the topic? Start with the [plain-language guide](docs/explainer.md).
 
@@ -49,7 +49,7 @@ The paper states the following:
 
 ## How to cite
 
-Please cite the paper as follows, until the arXiv identifier is added:
+Please cite the paper as follows:
 
 > Saar Shai, *Exceptional primes and factorizations of leading power sums over F_q[t]*, preprint, 2026.
 
@@ -58,7 +58,7 @@ Please cite the paper as follows, until the arXiv identifier is added:
   author = {Saar Shai},
   title  = {Exceptional primes and factorizations of leading power sums over $\mathbb{F}_q[t]$},
   year   = {2026},
-  note   = {Preprint; arXiv identifier to be added}
+  note   = {Working preprint}
 }
 ```
 
